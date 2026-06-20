@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Личный Blueprint — PRIMA ✦ KATYA</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --teal:#0C4754;--teal-deep:#06303A;--teal-light:#15616E;--teal-mid:#0a3d4a;
+  --blush:#F8F2E7;--blush2:#F0E8D4;--blush3:#E8DBBF;--blush4:#DDD0B3;
+  --gold:#C19A4B;--gold-light:#E8D49B;--gold-dark:#9A7630;
+  --ink:#1E2D33;--soft:#4C5A61;--muted:#8C969B;
+  --white:#FFFFFF;--red:#C0392B;--green-ok:#0F6E56;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Manrope',Arial,sans-serif;
+  --r:12px;--rs:8px;
+  --sh:0 2px 24px rgba(12,71,84,.10);
+  --shl:0 8px 48px rgba(12,71,84,.16);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--blush);line-height:1.6;overflow-x:hidden}
+img{display:block;max-width:100%}
+
+/* ── STICKY BAR ── */
+.sb{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(6,48,58,.97);backdrop-filter:blur(8px);padding:10px 20px;display:flex;align-items:center;justify-content:space-between;transform:translateY(-100%);transition:transform .35s ease}
+.sb.on{transform:translateY(0)}
+.sb-txt{color:var(--blush);font-size:13px;font-weight:500}.sb-txt span{color:var(--gold-light)}
+.sb-btn{background:var(--gold);color:var(--teal-deep);font-family:var(--sans);font-weight:700;font-size:13px;padding:8px 20px;border-radius:50px;border:none;cursor:pointer;text-decoration:none;white-space:nowrap}
+.sb-btn:hover{background:var(--gold-light)}
+
+/* ── LAYOUT ── */
+section{width:100%;padding:80px 20px}
+.wrap{max-width:720px;margin:0 auto}
+.wrap-w{max-width:960px;margin:0 auto}
+
+/* ── PRE-HEADER ── */
+.pre-hd{background:var(--teal-deep);color:var(--gold-light);text-align:center;padding:10px 20px;font-size:13px;font-weight:500;letter-spacing:.5px}
+.pre-hd .st{color:var(--gold);margin-right:6px}
+
+/* ── HERO ── */
+.hero{background:radial-gradient(120% 80% at 50% 10%,var(--teal-light),var(--teal) 55%,var(--teal-deep));padding:110px 20px 90px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E");opacity:.4;pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(193,154,75,.15);border:1px solid rgba(193,154,75,.3);color:var(--gold-light);font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:28px}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(38px,7vw,70px);line-height:1.04;color:var(--blush);margin-bottom:14px}
+.hero h1 em{color:var(--gold-light);font-style:italic}
+.hero-sub{font-size:clamp(15px,2.5vw,18px);color:rgba(248,242,231,.75);max-width:560px;margin:0 auto 40px;font-weight:300;line-height:1.7}
+
+/* CALC */
+.calc{background:rgba(248,242,231,.07);border:1px solid rgba(193,154,75,.25);border-radius:var(--r);padding:28px;max-width:490px;margin:0 auto 36px;backdrop-filter:blur(4px)}
+.calc-t{font-family:var(--serif);font-size:20px;color:var(--gold-light);margin-bottom:5px;font-weight:500}
+.calc-h{font-size:13px;color:rgba(248,242,231,.55);margin-bottom:18px}
+.calc-row{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.calc-row input{flex:1;min-width:80px;padding:12px 14px;border-radius:var(--rs);border:1px solid rgba(193,154,75,.3);background:rgba(248,242,231,.08);color:var(--blush);font-family:var(--sans);font-size:15px;font-weight:500;text-align:center;outline:none;transition:border .2s}
+.calc-row input::placeholder{color:rgba(248,242,231,.35);font-size:12px}
+.calc-row input:focus{border-color:var(--gold)}
+.calc-go{width:100%;padding:14px;border-radius:var(--rs);background:var(--gold);color:var(--teal-deep);font-family:var(--sans);font-weight:700;font-size:15px;border:none;cursor:pointer;transition:background .2s,transform .1s}
+.calc-go:hover{background:var(--gold-light)}
+.calc-go:active{transform:scale(.98)}
+.calc-res{display:none;margin-top:20px;padding:16px;background:rgba(193,154,75,.12);border:1px solid rgba(193,154,75,.2);border-radius:var(--rs);text-align:left}
+.calc-res.show{display:block;animation:fadeUp .4s ease}
+.calc-num{font-family:var(--serif);font-size:40px;color:var(--gold-light);font-weight:600;line-height:1;margin-bottom:5px}
+.calc-name{font-size:11px;font-weight:700;color:var(--gold-light);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:8px}
+.calc-text{font-size:13px;color:rgba(248,242,231,.8);line-height:1.6}
+.calc-link{display:inline-block;margin-top:12px;font-size:12px;color:var(--gold-light);text-decoration:underline;cursor:pointer;font-weight:600}
+
+/* HERO CTA */
+.hero-cta{display:flex;flex-direction:column;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:16px;padding:18px 42px;border-radius:50px;border:none;cursor:pointer;text-decoration:none;transition:all .2s}
+.btn-gold{background:var(--gold);color:var(--teal-deep);box-shadow:0 4px 24px rgba(193,154,75,.4)}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-1px);box-shadow:0 8px 32px rgba(193,154,75,.5)}
+.btn-gold:active{transform:scale(.98)}
+.btn-teal{background:var(--teal);color:var(--blush);box-shadow:0 4px 24px rgba(12,71,84,.3)}
+.btn-teal:hover{background:var(--teal-light);transform:translateY(-1px)}
+.btn-out{background:transparent;color:var(--blush);border:1.5px solid rgba(248,242,231,.3)}
+.btn-out:hover{border-color:var(--gold-light);color:var(--gold-light)}
+.trust-line{font-size:12px;color:rgba(248,242,231,.4);letter-spacing:.5px}.trust-line strong{color:rgba(248,242,231,.65)}
+
+/* TIMER */
+.timer-bar{background:var(--teal);border-bottom:1px solid rgba(193,154,75,.2);padding:14px 20px;text-align:center}
+.timer-in{display:inline-flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center}
+.t-lbl{font-size:13px;color:rgba(248,242,231,.65)}
+.t-digits{display:flex;gap:8px;align-items:center}
+.t-unit{background:rgba(193,154,75,.15);border:1px solid rgba(193,154,75,.25);border-radius:6px;padding:6px 10px;min-width:48px;text-align:center}
+.t-num{font-size:20px;font-weight:700;color:var(--gold-light);font-family:var(--serif);line-height:1}
+.t-sub{font-size:9px;color:rgba(248,242,231,.4);text-transform:uppercase;letter-spacing:1px}
+.t-sep{font-size:18px;color:rgba(193,154,75,.4);font-weight:700}
+.spots{font-size:13px;font-weight:600;background:rgba(192,57,43,.15);border:1px solid rgba(192,57,43,.3);color:#e74c3c;padding:5px 14px;border-radius:50px}
+.spots strong{font-size:16px}
+
+/* SECTION HEADERS */
+.sec-ey{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px}
+.sec-ey::before,.sec-ey::after{content:'✦';font-size:8px}
+h2.s{font-family:var(--serif);font-weight:600;font-size:clamp(28px,5vw,46px);color:var(--teal-deep);line-height:1.08;margin-bottom:16px}
+h2.s em{color:var(--gold);font-style:italic}
+h2.s.lt{color:var(--blush)}
+h2.s.lt em{color:var(--gold-light)}
+.sec-lead{font-size:16px;color:var(--soft);max-width:540px;line-height:1.7}
+.sec-lead.lt{color:rgba(248,242,231,.6)}
+
+/* PAIN */
+.pain-sec{background:var(--blush2)}
+.pain-list{margin-top:40px;display:flex;flex-direction:column}
+.pain-item{display:flex;align-items:flex-start;gap:16px;padding:20px 0;border-bottom:1px solid var(--blush3)}
+.pain-item:last-child{border-bottom:none}
+.p-num{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--blush3);line-height:1;flex:0 0 42px;padding-top:2px}
+.p-txt{font-size:15px;color:var(--ink);line-height:1.65}
+.p-txt strong{color:var(--teal);font-weight:600}
+.pain-box{margin-top:36px;padding:24px 28px;background:var(--teal-deep);border-radius:var(--r);font-family:var(--serif);font-size:clamp(18px,3vw,24px);color:var(--blush);line-height:1.4;text-align:center;font-weight:500}
+.pain-box em{color:var(--gold-light);font-style:italic}
+
+/* REFRAME */
+.rf-sec{background:var(--blush)}
+.rf-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:40px}
+.rf-card{padding:24px;background:var(--white);border-radius:var(--r);border:1px solid var(--blush3);box-shadow:var(--sh)}
+.rf-before{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:7px}
+.rf-label{font-family:var(--serif);font-size:18px;color:var(--teal);font-weight:600;margin-bottom:9px}
+.rf-arrow{font-size:20px;color:var(--gold);margin:6px 0}
+.rf-after{font-size:13px;color:var(--soft);line-height:1.6}
+.rf-truth{margin-top:12px;font-size:11px;font-weight:700;color:var(--teal);border-top:1px solid var(--blush3);padding-top:10px;letter-spacing:.5px}
+.big-truth{margin-top:40px;text-align:center;font-family:var(--serif);font-size:clamp(20px,3.5vw,30px);color:var(--teal-deep);font-weight:600;line-height:1.3}
+.big-truth em{color:var(--gold)}
+
+/* COMPARE */
+.cmp-sec{background:var(--teal-deep);padding:80px 20px}
+.cmp-table{margin-top:40px;display:grid;grid-template-columns:1fr 1fr;gap:2px;border-radius:var(--r);overflow:hidden;border:1px solid rgba(193,154,75,.2)}
+.cmp-col{padding:28px}
+.cmp-col.L{background:rgba(255,255,255,.04)}
+.cmp-col.R{background:rgba(193,154,75,.08)}
+.cmp-hd{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid rgba(193,154,75,.15)}
+.cmp-col.L .cmp-hd{color:rgba(248,242,231,.35)}
+.cmp-col.R .cmp-hd{color:var(--gold-light)}
+.cmp-row{display:flex;align-items:flex-start;gap:10px;margin-bottom:14px;font-size:14px;line-height:1.5}
+.cmp-col.L .cmp-row{color:rgba(248,242,231,.4)}
+.cmp-col.R .cmp-row{color:rgba(248,242,231,.85)}
+.ci{flex:0 0 16px;font-size:14px;margin-top:2px}
+.cmp-foot{grid-column:1/-1;background:rgba(193,154,75,.1);padding:20px 28px;border-top:1px solid rgba(193,154,75,.2);font-family:var(--serif);font-size:18px;color:var(--blush);text-align:center;font-weight:500}
+.cmp-foot em{color:var(--gold-light)}
+
+/* INSIDE */
+.in-sec{background:var(--blush)}
+.in-grid{display:flex;flex-direction:column;margin-top:40px;border:1px solid var(--blush3);border-radius:var(--r);overflow:hidden}
+.in-item{display:grid;grid-template-columns:56px 1fr;border-bottom:1px solid var(--blush3);cursor:pointer;transition:background .15s}
+.in-item:last-child{border-bottom:none}
+.in-item:hover{background:var(--blush2)}
+.in-n{background:var(--blush2);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:22px;color:var(--blush3);font-weight:600;border-right:1px solid var(--blush3)}
+.in-bd{padding:18px 20px}
+.in-title{font-size:14px;font-weight:700;color:var(--teal);margin-bottom:3px}
+.in-pg{font-size:11px;color:var(--muted);font-weight:500;margin-bottom:5px}
+.in-desc{display:none;font-size:13px;color:var(--soft);line-height:1.55}
+.in-item.open .in-desc{display:block;animation:fadeUp .2s ease}
+.in-item.open .in-n{background:var(--teal);color:var(--blush)}
+.in-item.open{background:var(--white)}
+
+/* VALUE STACK */
+.vs-box{margin-top:40px;background:var(--teal-deep);border-radius:var(--r);padding:32px;border:1px solid rgba(193,154,75,.2)}
+.vs-t{font-family:var(--serif);font-size:22px;color:var(--blush);margin-bottom:20px;font-weight:500}
+.vs-rows{display:flex;flex-direction:column;gap:0;margin-bottom:16px}
+.vs-row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(193,154,75,.1);font-size:14px}
+.vs-row:last-child{border-bottom:none}
+.vs-what{color:rgba(248,242,231,.7)}
+.vs-pr{color:rgba(248,242,231,.35);text-decoration:line-through}
+.vs-tot{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:2px solid rgba(193,154,75,.25);margin-top:4px}
+.vs-tl{font-size:14px;color:rgba(248,242,231,.55)}
+.vs-to{font-size:22px;color:rgba(248,242,231,.2);text-decoration:line-through;margin-right:10px}
+.vs-tn{font-size:40px;font-weight:700;color:var(--gold-light);font-family:var(--serif)}
+
+/* SAMPLE TG */
+.smp-sec{background:var(--blush2)}
+.tg-list{display:flex;flex-direction:column;gap:12px;margin-top:40px}
+.tg-msg{max-width:440px;background:var(--white);border-radius:16px 16px 16px 4px;padding:14px 18px;box-shadow:0 1px 8px rgba(0,0,0,.08);font-size:14px;color:var(--ink);line-height:1.6}
+.tg-msg.r{align-self:flex-end;background:var(--teal);color:var(--blush);border-radius:16px 16px 4px 16px}
+.tg-name{font-size:12px;font-weight:700;color:var(--teal);margin-bottom:4px}
+.tg-msg.r .tg-name{color:var(--gold-light)}
+.tg-time{font-size:10px;color:var(--muted);margin-top:5px;text-align:right}
+.tg-msg.r .tg-time{color:rgba(248,242,231,.45)}
+.tg-q{background:rgba(12,71,84,.06);border-left:3px solid var(--gold);padding:10px 14px;border-radius:0 8px 8px 0;margin:8px 0;font-style:italic;font-size:13px;color:var(--soft)}
+.smp-note{margin-top:22px;text-align:center;font-size:13px;color:var(--muted);font-style:italic}
+
+/* AUTHOR */
+.auth-sec{background:var(--white)}
+.auth-grid{display:grid;grid-template-columns:260px 1fr;gap:48px;align-items:center;margin-top:40px}
+.auth-photo{aspect-ratio:3/4;background:var(--blush2);border-radius:var(--r);overflow:hidden;position:relative;border:1px solid var(--blush3)}
+.auth-ph-ph{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted)}
+.auth-ph-ic{font-size:64px;line-height:1}
+.auth-ph-lb{font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.vid-ov{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(6,48,58,.35);cursor:pointer;transition:background .2s}
+.vid-ov:hover{background:rgba(6,48,58,.5)}
+.play-b{width:64px;height:64px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(193,154,75,.5)}
+.play-b svg{width:24px;height:24px;fill:var(--teal-deep);margin-left:4px}
+.auth-name{font-family:var(--serif);font-size:34px;color:var(--teal-deep);font-weight:600;margin-bottom:4px}
+.auth-pos{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.5px;margin-bottom:22px}
+.auth-txt{font-size:15px;color:var(--soft);line-height:1.7;margin-bottom:14px}
+.auth-stats{display:flex;gap:24px;margin-top:22px;flex-wrap:wrap}
+.auth-stat-n{font-family:var(--serif);font-size:30px;color:var(--teal);font-weight:600}
+.auth-stat-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.auth-handle{display:inline-flex;align-items:center;gap:8px;margin-top:18px;font-size:13px;font-weight:700;color:var(--teal);background:var(--blush);padding:8px 16px;border-radius:50px;border:1px solid var(--blush3)}
+
+/* PROOF */
+.proof-sec{background:var(--blush2)}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-top:40px}
+.rev-card{background:var(--white);border-radius:var(--r);padding:22px;border:1px solid var(--blush3);box-shadow:var(--sh)}
+.rev-stars{color:var(--gold);font-size:13px;letter-spacing:2px;margin-bottom:9px}
+.rev-txt{font-size:14px;color:var(--ink);line-height:1.65;margin-bottom:13px;font-style:italic}
+.rev-txt strong{font-style:normal;color:var(--teal);font-weight:700}
+.rev-auth{display:flex;align-items:center;gap:10px}
+.rev-av{width:36px;height:36px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:600;color:var(--blush);flex:0 0 36px}
+.rev-name{font-size:13px;font-weight:700;color:var(--ink)}
+.rev-city{font-size:11px;color:var(--muted)}
+.rev-tag{display:inline-block;margin-top:11px;font-size:10px;font-weight:700;color:var(--teal);background:var(--blush);padding:3px 10px;border-radius:50px;letter-spacing:.5px;text-transform:uppercase;border:1px solid var(--blush3)}
+.stats-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-top:36px}
+.stat-c{background:var(--white);border-radius:var(--rs);padding:16px;border:1px solid var(--blush3);text-align:center}
+.stat-n{font-family:var(--serif);font-size:34px;color:var(--teal);font-weight:600;line-height:1}
+.stat-l{font-size:11px;color:var(--muted);margin-top:4px;text-transform:uppercase;letter-spacing:.5px}
+
+/* VIDEO REVIEWS */
+.vr-sec{background:var(--blush);overflow:hidden;padding:80px 0}
+.vr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:40px;flex-wrap:wrap;padding:0 20px}
+.vr-nav{display:flex;gap:10px;flex-shrink:0}
+.vr-btn{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--blush3);background:var(--white);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .2s}
+.vr-btn:hover{border-color:var(--teal);background:var(--teal)}
+.vr-btn:hover svg{stroke:var(--blush)}
+.vr-btn svg{width:18px;height:18px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vr-wrap{overflow:hidden;padding:0 20px 4px}
+.vr-track{display:flex;gap:20px;transition:transform .45s cubic-bezier(.25,.46,.45,.94);will-change:transform}
+.vr-card{flex:0 0 300px;background:var(--white);border-radius:var(--r);border:1px solid var(--blush3);overflow:hidden;box-shadow:var(--sh)}
+.vr-thumb{position:relative;height:200px;cursor:pointer;overflow:hidden}
+.vr-thumb-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transition:filter .3s}
+.vr-thumb:hover .vr-thumb-bg{filter:brightness(.8)}
+.vr-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.25);transition:transform .2s,background .2s;pointer-events:none}
+.vr-thumb:hover .vr-play{transform:translate(-50%,-50%) scale(1.1);background:var(--white)}
+.vr-play svg{width:20px;height:20px;fill:var(--teal);margin-left:3px}
+.vr-dur{position:absolute;bottom:10px;right:10px;background:rgba(0,0,0,.65);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px}
+.vr-body{padding:18px}
+.vr-stars{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:7px}
+.vr-quote{font-family:var(--serif);font-size:16px;font-style:italic;color:var(--ink);line-height:1.4;margin-bottom:8px}
+.vr-sub{font-size:12px;color:var(--soft);line-height:1.5;margin-bottom:13px}
+.vr-auth{display:flex;align-items:center;gap:10px}
+.vr-av{width:34px;height:34px;border-radius:50%;flex:0 0 34px;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:13px;font-weight:600;color:var(--blush)}
+.vr-name{font-size:13px;font-weight:700;color:var(--ink)}
+.vr-city{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px}
+.vr-city::before{content:'✦';font-size:8px;color:var(--gold)}
+.vr-dots{display:flex;gap:6px;justify-content:center;margin-top:24px;padding:0 20px}
+.vr-dot{width:6px;height:6px;border-radius:50%;background:var(--blush3);transition:all .25s;cursor:pointer}
+.vr-dot.on{width:20px;border-radius:3px;background:var(--teal)}
+
+/* ── OFFER BLOCK (средина) ── */
+.offer-mid{background:var(--teal-deep);padding:80px 20px}
+.offer-box{background:rgba(248,242,231,.04);border:1px solid rgba(193,154,75,.25);border-radius:var(--r);overflow:hidden;max-width:680px;margin:40px auto 0}
+.offer-top{background:linear-gradient(135deg,rgba(193,154,75,.15),rgba(193,154,75,.05));padding:30px 36px;text-align:center;border-bottom:1px solid rgba(193,154,75,.2)}
+.offer-top-t{font-family:var(--serif);font-size:28px;color:var(--blush);font-weight:500;margin-bottom:5px}
+.offer-top-s{font-size:13px;color:rgba(248,242,231,.5)}
+.offer-bd{padding:30px 36px}
+.offer-items{display:flex;flex-direction:column;gap:12px;margin-bottom:28px}
+.offer-item{display:flex;align-items:flex-start;gap:12px;font-size:14px;color:rgba(248,242,231,.8);line-height:1.5}
+.offer-ic{color:var(--gold);font-size:15px;flex:0 0 18px;margin-top:1px}
+.offer-item strong{font-weight:700;color:var(--blush)}
+.price-row{display:flex;align-items:center;gap:12px;justify-content:center;margin-bottom:6px}
+.p-old{font-size:22px;color:rgba(248,242,231,.25);text-decoration:line-through;font-weight:300}
+.p-cur{font-family:var(--serif);font-size:64px;font-weight:600;color:var(--gold-light);line-height:1}
+.p-sign{font-size:32px;color:var(--gold-light);font-weight:400;align-self:flex-start;margin-top:14px}
+.p-once{text-align:center;font-size:12px;color:rgba(248,242,231,.35);margin-bottom:26px;letter-spacing:.5px;text-transform:uppercase}
+.offer-cta{display:flex;flex-direction:column;align-items:center;gap:10px}
+.offer-trust{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.offer-tr-it{font-size:12px;color:rgba(248,242,231,.45);display:flex;align-items:center;gap:5px}
+.offer-tr-it::before{content:'✓';color:var(--green-ok);font-weight:700}
+
+/* BA */
+.ba-sec{background:var(--teal-deep);padding:80px 20px}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.ba-hd{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.ba-col.B .ba-hd{color:rgba(248,242,231,.3)}
+.ba-col.A .ba-hd{color:var(--gold-light)}
+.ba-items{display:flex;flex-direction:column;gap:10px}
+.ba-it{padding:14px 16px;border-radius:var(--rs);font-size:14px;line-height:1.55}
+.ba-col.B .ba-it{background:rgba(255,255,255,.03);color:rgba(248,242,231,.45);border:1px solid rgba(255,255,255,.05)}
+.ba-col.A .ba-it{background:rgba(193,154,75,.08);color:rgba(248,242,231,.85);border:1px solid rgba(193,154,75,.15)}
+.ba-col.A .ba-it strong{color:var(--gold-light)}
+
+/* URGENCY */
+.urg-sec{background:var(--blush2)}
+.urg-box{margin-top:40px;background:var(--white);border-radius:var(--r);padding:36px;border:2px solid var(--gold);box-shadow:var(--shl);text-align:center}
+.urg-ic{font-size:36px;margin-bottom:12px}
+.urg-t{font-family:var(--serif);font-size:28px;color:var(--teal-deep);font-weight:600;margin-bottom:8px}
+.urg-s{font-size:15px;color:var(--soft);margin-bottom:22px;line-height:1.6}
+.urg-spots{display:inline-flex;align-items:center;gap:8px;background:rgba(192,57,43,.08);border:1px solid rgba(192,57,43,.2);padding:10px 22px;border-radius:50px;margin-bottom:22px}
+.urg-spots .sc{font-size:24px;font-weight:700;color:var(--red);font-family:var(--serif)}
+.urg-spots .st{font-size:14px;color:var(--red);font-weight:500}
+.prog-bar{width:100%;height:8px;background:var(--blush2);border-radius:4px;margin-bottom:6px;overflow:hidden}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:4px;width:76%}
+.prog-lbl{font-size:12px;color:var(--muted);margin-bottom:22px}
+
+/* UPSELL */
+.ups-sec{background:var(--blush);padding:80px 20px}
+.ups-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:40px}
+.ups-card{background:var(--white);border:1px solid var(--blush3);border-radius:var(--r);overflow:hidden;transition:all .2s;cursor:pointer;box-shadow:var(--sh)}
+.ups-card:hover{transform:translateY(-3px);border-color:var(--blush4);box-shadow:var(--shl)}
+.ups-card.feat{border-color:var(--gold);border-width:2px;position:relative}
+.ups-badge{position:absolute;top:16px;right:16px;background:var(--gold);color:var(--teal-deep);font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:50px}
+.ups-icon{height:96px;display:flex;align-items:center;justify-content:center;font-size:48px;border-bottom:1px solid var(--blush3);background:var(--blush)}
+.ups-bd{padding:22px}
+.ups-tag{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.ups-title{font-family:var(--serif);font-size:21px;font-weight:600;color:var(--teal-deep);line-height:1.2;margin-bottom:8px}
+.ups-desc{font-size:13px;color:var(--soft);line-height:1.6;margin-bottom:14px}
+.ups-list{list-style:none;margin-bottom:18px;display:flex;flex-direction:column;gap:6px}
+.ups-list li{font-size:12px;color:var(--soft);display:flex;align-items:flex-start;gap:6px;line-height:1.5}
+.ups-list li::before{content:'✦';color:var(--gold);font-size:9px;flex-shrink:0;margin-top:3px}
+.ups-pr-row{display:flex;align-items:center;justify-content:space-between;margin-top:auto}
+.ups-price{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--teal)}
+.ups-card.feat .ups-price{color:var(--gold-dark)}
+.ups-cta-btn{background:var(--teal);color:var(--blush);font-family:var(--sans);font-size:12px;font-weight:700;padding:9px 18px;border-radius:50px;cursor:pointer;transition:all .2s;text-decoration:none;border:none;display:inline-block}
+.ups-cta-btn:hover{background:var(--teal-light)}
+.ups-card.feat .ups-cta-btn{background:var(--gold);color:var(--teal-deep)}
+.ups-card.feat .ups-cta-btn:hover{background:var(--gold-light)}
+.ups-note{text-align:center;margin-top:26px;font-size:13px;color:var(--muted);font-style:italic}
+
+/* FAQ */
+.faq-sec{background:var(--teal-deep);padding:80px 20px}
+.faq-list{margin-top:40px;display:flex;flex-direction:column;gap:0;border:1px solid rgba(193,154,75,.15);border-radius:var(--r);overflow:hidden}
+.faq-item{border-bottom:1px solid rgba(193,154,75,.12)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;cursor:pointer;transition:background .15s;font-size:15px;font-weight:600;color:rgba(248,242,231,.85);gap:16px}
+.faq-q:hover{background:rgba(193,154,75,.06)}
+.faq-ic{font-size:22px;color:var(--gold);transition:transform .25s;flex:0 0 24px;text-align:center}
+.faq-item.open .faq-ic{transform:rotate(45deg)}
+.faq-a{display:none;padding:0 24px 20px;font-size:14px;color:rgba(248,242,231,.6);line-height:1.75}
+.faq-item.open .faq-a{display:block;animation:fadeUp .2s ease}
+.faq-a strong{color:var(--gold-light);font-weight:600}
+.faq-a em{color:rgba(248,242,231,.85);font-style:normal}
+
+/* GUARANTEE */
+.guar-sec{background:var(--blush2)}
+.guar-box{margin-top:40px;display:grid;grid-template-columns:120px 1fr;gap:32px;align-items:center;background:var(--white);border-radius:var(--r);padding:36px;border:1px solid var(--blush3);box-shadow:var(--sh)}
+.guar-badge{width:100px;height:100px;border-radius:50%;border:2px solid var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(193,154,75,.05)}
+.guar-days{font-family:var(--serif);font-size:34px;font-weight:600;color:var(--teal-deep);line-height:1}
+.guar-lbl{font-size:9px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+.guar-t{font-family:var(--serif);font-size:24px;color:var(--teal-deep);font-weight:600;margin-bottom:10px}
+.guar-txt{font-size:14px;color:var(--soft);line-height:1.7}
+.guar-txt strong{color:var(--teal);font-weight:600}
+
+/* FINAL */
+.fin-sec{background:radial-gradient(120% 80% at 50% 20%,var(--teal-light),var(--teal) 55%,var(--teal-deep));padding:100px 20px;text-align:center}
+.fin-sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(32px,6vw,58px);color:var(--blush);line-height:1.08;margin-bottom:20px}
+.fin-sec h2 em{color:var(--gold-light);font-style:italic}
+.fin-txt{font-size:16px;color:rgba(248,242,231,.65);max-width:520px;margin:0 auto 36px;line-height:1.7}
+.fin-rev{margin:0 auto 36px;max-width:460px;background:rgba(248,242,231,.07);border:1px solid rgba(193,154,75,.2);border-radius:var(--r);padding:22px 26px;font-family:var(--serif);font-size:18px;color:rgba(248,242,231,.85);font-style:italic;line-height:1.5}
+.fin-rev cite{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;font-style:normal;color:rgba(193,154,75,.65);letter-spacing:.5px}
+.fin-stars{color:var(--gold);font-size:20px;letter-spacing:4px;margin-bottom:28px}
+.fin-trust{margin-top:22px;font-size:12px;color:rgba(248,242,231,.3);letter-spacing:.5px}
+
+
+/* ── BONUSES ── */
+.bonus-sec{background:var(--blush);padding:56px 20px}
+.bonus-header{text-align:center;margin-bottom:36px}
+.bonus-kicker{display:inline-flex;align-items:center;gap:6px;background:rgba(193,154,75,.1);border:1px solid rgba(193,154,75,.25);color:var(--gold-dark);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 14px;border-radius:50px;margin-bottom:16px}
+.bonus-title{font-family:var(--serif);font-weight:600;font-size:clamp(26px,4.5vw,40px);color:var(--teal-deep);line-height:1.1;margin-bottom:10px}
+.bonus-title em{color:var(--gold);font-style:italic}
+.bonus-sub{font-size:14px;color:var(--muted);max-width:420px;margin:0 auto;line-height:1.6}
+.bonus-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.bonus-card{background:var(--white);border-radius:var(--r);border:1px solid var(--blush3);padding:22px 20px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s}
+.bonus-card:hover{transform:translateY(-2px);border-color:var(--blush4)}
+.bonus-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-light))}
+.bonus-num{font-size:10px;font-weight:700;color:var(--gold);letter-spacing:2px;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.bonus-num::after{content:'';flex:1;height:1px;background:var(--blush3)}
+.bonus-badge{position:absolute;top:14px;right:14px;background:var(--teal-deep);color:var(--gold-light);font-size:9px;font-weight:700;padding:3px 8px;border-radius:50px;letter-spacing:.5px}
+.bonus-icon{font-size:28px;margin-bottom:10px;display:block;line-height:1}
+.bonus-card-title{font-family:var(--serif);font-size:17px;font-weight:600;color:var(--teal-deep);line-height:1.2;margin-bottom:4px}
+.bonus-card-en{font-size:11px;color:var(--gold-dark);font-weight:600;font-style:italic;margin-bottom:8px;line-height:1.3}
+.bonus-card-desc{font-size:12px;color:var(--soft);line-height:1.6}
+.bonus-footer{display:flex;align-items:center;justify-content:center;gap:12px;background:rgba(193,154,75,.08);border:1px solid rgba(193,154,75,.2);border-radius:var(--rs);padding:14px 24px;font-size:14px;color:var(--soft)}
+.bonus-footer strong{color:var(--teal-deep);font-weight:700;font-family:var(--serif);font-size:16px}
+.bonus-footer .bf-free{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold);margin-left:auto}
+.bonus-footer .bf-sep{color:var(--blush3);font-size:20px}
+@media(max-width:900px){.bonus-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:540px){.bonus-grid{grid-template-columns:1fr}}
+
+/* ── 7 DAYS TIMELINE ── */
+.days-sec{background:var(--blush2);padding:80px 20px}
+.days-track{position:relative;margin-top:48px;display:flex;flex-direction:column;gap:0;max-width:620px}
+.days-line{position:absolute;left:19px;top:20px;bottom:20px;width:1px;background:linear-gradient(to bottom,var(--gold),rgba(193,154,75,.15));z-index:0}
+.day-item{display:grid;grid-template-columns:40px 1fr;gap:20px;padding-bottom:32px;position:relative;z-index:1}
+.day-item--last{padding-bottom:0}
+.day-dot{width:40px;height:40px;border-radius:50%;background:var(--white);border:1.5px solid var(--blush3);display:flex;align-items:center;justify-content:center;flex:0 0 40px;box-shadow:0 2px 8px rgba(12,71,84,.08)}
+.day-dot span{font-family:var(--serif);font-size:15px;font-weight:600;color:var(--muted)}
+.day-dot--gold{background:var(--teal-deep);border-color:var(--gold)}
+.day-dot--gold span{color:var(--gold-light)}
+.day-body{padding-top:8px}
+.day-label{font-size:13px;font-weight:700;color:var(--teal);letter-spacing:.3px;margin-bottom:6px;text-transform:uppercase;font-size:11px;letter-spacing:1px}
+.day-text{font-size:15px;color:var(--soft);line-height:1.65}
+@media(max-width:640px){
+  .days-track{padding-left:0}
+  .day-text{font-size:14px}
+}
+
+/* ── OFFER #2 (компактный) ── */
+.offer2-sec{background:var(--blush2);padding:60px 20px}
+.offer2-box{display:grid;grid-template-columns:1fr 320px;gap:40px;align-items:center;background:var(--white);border-radius:var(--r);padding:36px 40px;border:2px solid var(--gold);box-shadow:var(--shl)}
+.offer2-eyebrow{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.offer2-title{font-family:var(--serif);font-size:clamp(26px,4vw,36px);font-weight:600;color:var(--teal-deep);line-height:1.1;margin-bottom:10px}
+.offer2-price{color:var(--gold)}
+.offer2-sub{font-size:14px;color:var(--soft);margin-bottom:20px}
+.offer2-items{display:flex;flex-direction:column;gap:8px}
+.offer2-item{font-size:14px;color:var(--teal);font-weight:500}
+.offer2-right{display:flex;flex-direction:column;align-items:center;text-align:center}
+.offer2-price-big{display:flex;align-items:baseline;gap:12px;justify-content:center;margin-bottom:20px}
+.offer2-old{font-size:24px;color:var(--muted);text-decoration:line-through;font-weight:300}
+.offer2-new{font-family:var(--serif);font-size:56px;font-weight:600;color:var(--teal-deep);line-height:1}
+.offer2-trust{display:flex;flex-direction:column;gap:6px;align-items:flex-start;width:100%}
+.o2t{font-size:12px;color:var(--soft);display:flex;align-items:center;gap:6px}
+.o2t::before{content:'';display:none}
+@media(max-width:640px){
+  .offer2-box{grid-template-columns:1fr;padding:24px 20px;gap:24px}
+  .offer2-right{align-items:stretch}
+}
+
+/* FOOTER */
+footer{background:var(--teal-deep);border-top:1px solid rgba(193,154,75,.12);padding:32px 20px;text-align:center}
+.ft-brand{font-family:var(--serif);font-size:18px;color:var(--gold-light);margin-bottom:8px;letter-spacing:2px}
+.ft-links{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+.ft-links a{font-size:12px;color:rgba(248,242,231,.35);text-decoration:none;transition:color .2s}
+.ft-links a:hover{color:var(--gold-light)}
+.ft-copy{font-size:11px;color:rgba(248,242,231,.2);letter-spacing:.5px}
+
+/* ANIM */
+
+/* ── HERO NEW ELEMENTS ── */
+.hero-proof-row{display:flex;align-items:center;justify-content:center;gap:0;margin:0 auto 32px;max-width:560px;background:rgba(248,242,231,.07);border:1px solid rgba(193,154,75,.15);border-radius:var(--r);padding:16px 24px;flex-wrap:wrap}
+.hero-proof-item{display:flex;flex-direction:column;align-items:center;padding:0 20px}
+.hero-proof-num{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--gold-light);line-height:1}
+.hero-proof-lbl{font-size:10px;color:rgba(248,242,231,.45);text-transform:uppercase;letter-spacing:1px;margin-top:3px}
+.hero-proof-div{width:1px;height:32px;background:rgba(193,154,75,.2);flex-shrink:0}
+.hero-product-pill{display:flex;align-items:flex-start;gap:12px;max-width:480px;margin:0 auto 36px;background:rgba(248,242,231,.08);border:1px solid rgba(193,154,75,.22);border-radius:var(--r);padding:16px 20px;text-align:left}
+.hpp-icon{font-size:22px;flex:0 0 auto;margin-top:1px}
+.hpp-text{font-size:14px;color:rgba(248,242,231,.75);line-height:1.6}
+.hpp-text strong{color:var(--gold-light);font-weight:600}
+.hero-payments{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;flex-wrap:wrap}
+.hp-card{display:flex;align-items:center;justify-content:center;padding:6px 14px;background:rgba(248,242,231,.06);border:1px solid rgba(193,154,75,.18);border-radius:8px;height:34px;min-width:58px;backdrop-filter:blur(4px);transition:border-color .2s}
+.hp-card:hover{border-color:rgba(193,154,75,.35)}
+.hero-review{max-width:480px;margin:0 auto 36px;padding:20px 24px;background:rgba(248,242,231,.07);border:1px solid rgba(193,154,75,.18);border-radius:var(--r);font-family:var(--serif);font-size:18px;color:rgba(248,242,231,.85);font-style:italic;line-height:1.5;text-align:center}
+.hero-review cite{display:block;margin-top:10px;font-family:var(--sans);font-size:12px;font-style:normal;color:rgba(193,154,75,.6);letter-spacing:.5px}
+@media(max-width:640px){
+  .hero-proof-row{gap:0;padding:12px 8px}
+  .hero-proof-item{padding:0 10px}
+  .hero-proof-num{font-size:18px}
+  .hero-proof-div{height:24px}
+  .hero-review{font-size:16px}
+}
+
+.fin-multi-rev{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 auto 36px;max-width:720px}
+.fin-rev-item{background:rgba(248,242,231,.07);border:1px solid rgba(193,154,75,.18);border-radius:var(--r);padding:18px 20px;text-align:left}
+.fin-rev-stars{color:var(--gold);font-size:12px;letter-spacing:2px;margin-bottom:8px}
+.fin-rev-txt{font-family:var(--serif);font-size:15px;font-style:italic;color:rgba(248,242,231,.8);line-height:1.5;margin-bottom:10px}
+.fin-rev-auth{font-size:11px;color:rgba(193,154,75,.6);letter-spacing:.5px}
+@media(max-width:640px){.fin-multi-rev{grid-template-columns:1fr}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+.reveal.on{opacity:1;transform:translateY(0)}
+
+/* MOBILE */
+@media(max-width:640px){
+  section{padding:60px 16px}
+  .hero{padding:80px 16px 64px}
+  .auth-grid{grid-template-columns:1fr}
+  .auth-photo{aspect-ratio:4/3;max-height:260px}
+  .ba-grid{grid-template-columns:1fr}
+  .ba-col.B{display:none}
+  .ba-col.A .ba-hd::before{content:'✦ После разбора — '}
+  .cmp-col.L{display:none}
+  .cmp-table{grid-template-columns:1fr}
+  .guar-box{grid-template-columns:1fr;text-align:center}
+  .guar-badge{margin:0 auto}
+  .offer-bd{padding:22px 20px}
+  .offer-top{padding:22px 20px}
+  .vr-sec{padding:60px 0}
+  .sb-txt{display:none}
+}
+
+/* --- visual overlay synced with main landing --- */
+:root{--gold-light:#E8D49B}
+.eyebrow,.section .eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(193,154,75,.15);border:1px solid rgba(193,154,75,.32);color:#C19A4B;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:24px}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--gold-light,#E8D49B)}
+.btn,.cta,.cta-primary,.cta-gold{background:linear-gradient(180deg,#D8B466,#C19A4B);color:#06303A;font-weight:700;border-radius:999px;padding:16px 36px;box-shadow:0 6px 22px rgba(193,154,75,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover,.cta:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(193,154,75,.45)}
+@media (max-width:640px){body{font-size:16px}h1{font-size:34px;line-height:1.1}h2{font-size:26px;line-height:1.15}p{font-size:16px;line-height:1.62}}
+</style>
+</head>
+<body>
+
+<!-- STICKY -->
+<div class="sb" id="sb">
+  <div class="sb-txt">Personal Blueprint · PDF · <span>48 часов</span></div>
+  <a href="#offer-mid" class="sb-btn">Получить разбор →</a>
+</div>
+
+<!-- PRE-HEADER -->
+<div class="pre-hd">
+  <span class="st">⭐⭐⭐⭐⭐</span>
+  «Самый точный портрет себя из всего, что я пробовала» — Марина, Нью-Йорк · <strong>4 800+ разборов проведено</strong>
+</div>
+
+
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">✦ Personal Blueprint ✦</div>
+    <h1>Ты уже достаточно долго<br>живёшь без <em>этой инструкции.</em></h1>
+    <p class="hero-sub">Ты когда-нибудь чувствовал, что живёшь как будто <em style="color:var(--gold-light);font-style:normal">вполсилы</em> — хотя стараешься? Что одни и те же ситуации повторяются снова и снова, с разными людьми, в разных местах, в разные годы?</p>
+    <p class="hero-sub" style="margin-top:-16px">Это не характер. Не невезение. Это твой личный код — записанный в дате рождения — который работает на автопилоте без инструкции.</p>
+    <div class="hero-product-pill">
+      <span class="hpp-icon">📄</span>
+      <span class="hpp-text"><strong>29-страничный персональный разбор</strong> — создаётся под твою конкретную дату рождения. Твои энергии, твои денежные блоки, твоя программа риска, твой протокол. Не шаблон — живой анализ.</span>
+    </div>
+
+    <div class="hero-cta">
+      <a href="#offer-mid" class="btn btn-gold" style="font-size:18px;padding:20px 48px">Получить свой Personal Blueprint →</a>
+      <div class="trust-line">🔒 Безопасная оплата &nbsp;·&nbsp; <strong>Гарантия возврата 7 дней</strong> &nbsp;·&nbsp; PDF · 48 часов</div>
+      <div class="hero-payments">
+        <div class="hp-card">
+          <svg viewBox="0 0 50 16" fill="none" xmlns="http://www.w3.org/2000/svg" height="14">
+            <text x="0" y="13" font-family="Arial" font-weight="700" font-style="italic" font-size="14" fill="rgba(232,212,155,0.75)" letter-spacing="0.5">VISA</text>
+          </svg>
+        </div>
+        <div class="hp-card">
+          <svg viewBox="0 0 38 24" xmlns="http://www.w3.org/2000/svg" height="18">
+            <circle cx="14" cy="12" r="10" fill="rgba(232,212,155,0.5)"/>
+            <circle cx="24" cy="12" r="10" fill="rgba(193,154,75,0.55)"/>
+            <path d="M19 5.6a10 10 0 0 1 0 12.8A10 10 0 0 1 19 5.6z" fill="rgba(232,212,155,0.4)"/>
+          </svg>
+        </div>
+        <div class="hp-card">
+          <svg viewBox="0 0 56 16" fill="none" xmlns="http://www.w3.org/2000/svg" height="14">
+            <text x="0" y="13" font-family="Arial" font-weight="700" font-size="12" fill="rgba(232,212,155,0.75)" letter-spacing="0.5">AMEX</text>
+          </svg>
+        </div>
+        <div class="hp-card">
+          <svg viewBox="0 0 64 18" fill="none" xmlns="http://www.w3.org/2000/svg" height="16">
+            <text x="0" y="13" font-family="Arial" font-weight="700" font-size="12" fill="rgba(232,212,155,0.75)"><tspan fill="rgba(100,160,220,0.8)">Pay</tspan><tspan fill="rgba(30,90,170,0.7)">Pal</tspan></text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- TIMER -->
+<div class="timer-bar">
+  <div class="timer-in">
+    <div class="t-lbl">⏱ Следующий поток закрывается через:</div>
+    <div class="t-digits">
+      <div class="t-unit"><div class="t-num" id="tH">11</div><div class="t-sub">часов</div></div>
+      <div class="t-sep">:</div>
+      <div class="t-unit"><div class="t-num" id="tM">47</div><div class="t-sub">минут</div></div>
+      <div class="t-sep">:</div>
+      <div class="t-unit"><div class="t-num" id="tS">23</div><div class="t-sub">секунд</div></div>
+    </div>
+    <div class="spots">Осталось <strong id="sN">7</strong> мест</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════ -->
+<!-- 2. БОЛЬ (Halbert)                     -->
+<!-- ══════════════════════════════════════ -->
+<section class="pain-sec reveal">
+  <div class="wrap">
+    <div class="sec-ey">Узнаёшь себя</div>
+    <h2 class="s">Ты уже пробовал<br>разобраться в себе.</h2>
+    <p class="sec-lead">Книги, тесты, психологи, подкасты — и всё равно что-то главное не складывается.</p>
+    <div class="pain-list">
+      <div class="pain-item">
+        <div class="p-num">01</div>
+        <div class="p-txt">Начинаешь с полным запалом — и теряешь интерес <strong>в шаге от результата.</strong> Снова и снова. Как будто кто-то специально включает тормоз именно тогда, когда уже почти получилось.</div>
+      </div>
+      <div class="pain-item">
+        <div class="p-num">02</div>
+        <div class="p-txt">Чувствуешь что можешь <strong>гораздо больше</strong> — но что-то постоянно мешает. Не лень. Не обстоятельства. Что-то глубже, чему ты даже не можешь дать название.</div>
+      </div>
+      <div class="pain-item">
+        <div class="p-num">03</div>
+        <div class="p-txt">Деньги приходят и уходят — и ты <strong>не понимаешь закономерности.</strong> Работаешь не меньше других, а результат не масштабируется. Как будто есть невидимый потолок.</div>
+      </div>
+      <div class="pain-item">
+        <div class="p-num">04</div>
+        <div class="p-txt">Одни и те же конфликты — с разными людьми, в разных местах, в разные годы. <strong>Сценарий тот же.</strong> Меняются декорации, роли остаются.</div>
+      </div>
+      <div class="pain-item">
+        <div class="p-num">05</div>
+        <div class="p-txt">MBTI, Enneagram, соционика, психолог. Полезно. Но <strong>ощущение, что что-то главное так и не сказано.</strong> Про тебя конкретно — а не про всех, кто родился в один месяц.</div>
+      </div>
+    </div>
+    <div class="pain-box">Это не твои недостатки. Это не невезение.<br>Это твой код, который работает на автопилоте —<br><em>без инструкции.</em></div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════ -->
+<!-- 3. РЕФРЕЙМ (Sugarman)                 -->
+<!-- ══════════════════════════════════════ -->
+<section class="rf-sec reveal">
+  <div class="wrap-w">
+    <div class="wrap">
+      <div class="sec-ey">Новый взгляд</div>
+      <h2 class="s">Что если твои <em>«недостатки»</em><br>— это просто энергия не туда?</h2>
+    </div>
+    <div class="rf-cards">
+      <div class="rf-card">
+        <div class="rf-before">Ты думаешь</div>
+        <div class="rf-label">«Я бросаю дела на полпути»</div>
+        <div class="rf-arrow">↓</div>
+        <div class="rf-after">На самом деле у тебя энергия Странника. Она требует движения и смены контекста — а не финиша в одной точке. Когда знаешь это — перестаёшь себя винить и строишь жизнь под свою природу.</div>
+        <div class="rf-truth">Архетип: Странник (22)</div>
+      </div>
+      <div class="rf-card">
+        <div class="rf-before">Ты думаешь</div>
+        <div class="rf-label">«Всё хорошо, но что-то не так»</div>
+        <div class="rf-arrow">↓</div>
+        <div class="rf-after">На самом деле у тебя активна программа риска, которая включается именно на подъёме. Когда знаешь её имя — видишь её раньше, чем она успевает сработать.</div>
+        <div class="rf-truth">Программа риска: 11.9.16</div>
+      </div>
+      <div class="rf-card">
+        <div class="rf-before">Ты думаешь</div>
+        <div class="rf-label">«Я одинок даже в толпе»</div>
+        <div class="rf-arrow">↓</div>
+        <div class="rf-after">На самом деле у тебя тройной архетип Повешенного — особый тип, которому нужен осознанный режим восстановления. Это не сломанность, это устройство.</div>
+        <div class="rf-truth">Архетип: Повешенный × 3</div>
+      </div>
+      <div class="rf-card">
+        <div class="rf-before">Ты думаешь</div>
+        <div class="rf-label">«Деньги уходят — не понимаю почему»</div>
+        <div class="rf-arrow">↓</div>
+        <div class="rf-after">На самом деле три конкретных поведенческих паттерна в твоей матрице перекрывают поток раньше всего остального. Они называемы и устранимы.</div>
+        <div class="rf-truth">Карма: денежный блок</div>
+      </div>
+    </div>
+    <div class="big-truth">Всё это записано в твоей дате рождения.<br><em>Ждёт, пока ты наконец прочитаешь.</em></div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════ -->
+<!-- 4. ЧЕМ ОТЛИЧАЕТСЯ (Miller)            -->
+<!-- ══════════════════════════════════════ -->
+<section class="cmp-sec reveal">
+  <div class="wrap">
+    <div class="sec-ey" style="color:var(--gold-light)">Отличие</div>
+    <h2 class="s lt">Не гороскоп. Не тест.<br><em>Твоя личная карта.</em></h2>
+    <p class="sec-lead lt">Большинство инструментов самопознания созданы для среднего человека. Этот — только для тебя.</p>
+    <div class="cmp-table">
+      <div class="cmp-col L">
+        <div class="cmp-hd">Обычные инструменты</div>
+        <div class="cmp-row"><span class="ci">✗</span>Один текст для тысяч людей</div>
+        <div class="cmp-row"><span class="ci">✗</span>Общие советы, неприменимые лично</div>
+        <div class="cmp-row"><span class="ci">✗</span>Описывает кто ты — без «что делать»</div>
+        <div class="cmp-row"><span class="ci">✗</span>Не называет твои риски и слепые зоны</div>
+        <div class="cmp-row"><span class="ci">✗</span>Забываешь через неделю</div>
+        <div class="cmp-row"><span class="ci">✗</span>Вдохновение без изменений</div>
+      </div>
+      <div class="cmp-col R">
+        <div class="cmp-hd">Личный Blueprint</div>
+        <div class="cmp-row"><span class="ci" style="color:var(--gold-light)">✦</span>Создан только под твою дату рождения</div>
+        <div class="cmp-row"><span class="ci" style="color:var(--gold-light)">✦</span>30 страниц с конкретными рекомендациями</div>
+        <div class="cmp-row"><span class="ci" style="color:var(--gold-light)">✦</span>Объясняет паттерны и даёт алгоритм выхода</div>
+        <div class="cmp-row"><span class="ci" style="color:var(--gold-light)">✦</span>Называет риски прямо — до того, как они сработали</div>
+        <div class="cmp-row"><span class="ci" style="color:var(--gold-light)">✦</span>Перечитываешь годами — каждый раз открываешь новое</div>
+        <div class="cmp-row"><span class="ci" style="color:var(--gold-light)">✦</span>Понимание, которое меняет поведение</div>
+      </div>
+      <div class="cmp-foot">Это не описание того, какой ты есть.<br><em>Это карта того, как ты работаешь — и что с этим делать.</em></div>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════ -->
+<!-- 5. ЧТО ВНУТРИ + VALUE STACK (Hormozi) -->
+<!-- ══════════════════════════════════════ -->
+<section class="in-sec reveal">
+  <div class="wrap">
+    <div class="sec-ey">Содержание</div>
+    <h2 class="s">30 страниц,<br>которые <em>про тебя</em></h2>
+    <p class="sec-lead">Нажми на любой раздел чтобы увидеть что внутри</p>
+    <div class="in-grid">
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">1</div>
+        <div class="in-bd"><div class="in-title">Твои ключевые энергии</div><div class="in-pg">Стр. 1–5</div><div class="in-desc">3–4 фундаментальных архетипа, которые управляют твоими решениями, темпом и реакцией на стресс. Почему одни задачи даются естественно, а другие — как будто против природы. Как использовать это как ресурс, а не бороться.</div></div>
+      </div>
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">2</div>
+        <div class="in-bd"><div class="in-title">Карма и предназначение</div><div class="in-pg">Стр. 6–9</div><div class="in-desc">Что тебе дано как талант в этой жизни — и что конкретно мешает ему раскрыться. Зона, через которую открывается твой потенциал. Родовой сценарий, который ты можешь неосознанно повторять — и как его разорвать первым.</div></div>
+      </div>
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">3</div>
+        <div class="in-bd"><div class="in-title">Деньги: что блокирует поток</div><div class="in-pg">Стр. 10–13</div><div class="in-desc">Три конкретных поведенческих паттерна, которые перекрывают твой денежный поток раньше всего остального. Твоя природная связь с деньгами. Что именно — в твоей конкретной матрице — открывает или закрывает финансовый канал.</div></div>
+      </div>
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">4</div>
+        <div class="in-bd"><div class="in-title">Здоровье и энергия</div><div class="in-pg">Стр. 14–16</div><div class="in-desc">Как твоя матрица влияет на уровень энергии и восстановление. Первые сигналы тела, которые нельзя игнорировать. Что уходит в тело, когда накапливается невысказанное — и как это предотвратить.</div></div>
+      </div>
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">5</div>
+        <div class="in-bd"><div class="in-title">Отношения и семья</div><div class="in-pg">Стр. 17–19</div><div class="in-desc">Как ты выстраиваешь близость — и где твоя слепая зона в паре. Родовой сценарий в семейной линии. Где заканчивается забота и начинается контроль — именно для твоего типа. Почему конфликты повторяются с разными людьми.</div></div>
+      </div>
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">6</div>
+        <div class="in-bd"><div class="in-title">⚠ Личная программа риска</div><div class="in-pg">Стр. 20–21</div><div class="in-desc">Твой персональный механизм саморазрушения — как он называется, когда включается, какие признаки сигнализируют о его активации до того, как ты его замечаешь. И 6-шаговый алгоритм выхода без импровизации. Большинство клиентов читают этот раздел первым.</div></div>
+      </div>
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">7</div>
+        <div class="in-bd"><div class="in-title">Ежедневный протокол</div><div class="in-pg">Стр. 22–25</div><div class="in-desc">Конкретный режим — утро, вечер, окружение — адаптированный под твой тип энергии. Не универсальные советы из книг. То, что работает именно для твоей комбинации архетипов. Что строить в команде и что убирать.</div></div>
+      </div>
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">8</div>
+        <div class="in-bd"><div class="in-title">Миссия и масштаб</div><div class="in-pg">Стр. 26–28</div><div class="in-desc">Куда ведёт твой путь. Временная шкала твоего раскрытия — до 35 и после. Что нужно выстроить прямо сейчас — чтобы прийти к масштабу с чистым столом, а не с грузом незакрытых циклов.</div></div>
+      </div>
+      <div class="in-item" onclick="toggleIn(this)">
+        <div class="in-n">9</div>
+        <div class="in-bd"><div class="in-title">Твой личный кодекс</div><div class="in-pg">Стр. 29</div><div class="in-desc">7 принципов, выведенных из твоей матрицы. Не общие правила жизни — конкретные инструкции под твою природу. Многие клиенты распечатывают эту страницу и вешают рядом с рабочим местом.</div></div>
+      </div>
+    </div>
+    <div class="vs-box">
+      <div class="vs-t">Что это стоит по отдельности</div>
+      <div class="vs-rows">
+        <div class="vs-row"><span class="vs-what">Сессия с нумерологом (1 час)</span><span class="vs-pr">$150–300</span></div>
+        <div class="vs-row"><span class="vs-what">Коуч по деньгам (1 сессия)</span><span class="vs-pr">$200</span></div>
+        <div class="vs-row"><span class="vs-what">Семейный психолог (1 час)</span><span class="vs-pr">$120</span></div>
+        <div class="vs-row"><span class="vs-what">Личностный разбор у коуча</span><span class="vs-pr">$100–200</span></div>
+      </div>
+      <div class="vs-tot">
+        <span class="vs-tl">Суммарная ценность</span>
+        <div><span class="vs-to">$670+</span><span class="vs-tn">$39</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════ -->
+<!-- 6. ПРИМЕР ОТЧЁТА (Ogilvy)             -->
+<!-- ══════════════════════════════════════ -->
+<section class="smp-sec reveal">
+  <div class="wrap">
+    <div class="sec-ey">Реальный фрагмент</div>
+    <h2 class="s">Посмотри как это<br>выглядит <em>изнутри</em></h2>
+    <p class="sec-lead">Это не шаблонные фразы. Ниже — реальные отрывки из отчётов с именами клиентов (с их разрешения).</p>
+    <div class="tg-list">
+      <div class="tg-msg">
+        <div class="tg-name">PRIMA ✦ KATYA — фрагмент отчёта Марины</div>
+        <div class="tg-q">«Марина, твоя личная программа риска называется «Феникс на подъёме» (11.9.16). Работает она так: ты на подъёме — и вдруг теряешь мотивацию в шаге от цели. Всё хорошо, и именно тогда включается самосаботаж. Ты начинаешь неосознанно разрушать то, что хорошо работает, отказываешься от помощи, считая это слабостью...»</div>
+        Алгоритм выхода — 6 конкретных шагов. Без импровизации.
+        <div class="tg-time">стр. 20–21</div>
+      </div>
+      <div class="tg-msg r" style="max-width:380px">
+        <div class="tg-name">Марина — через 2 дня</div>
+        Катя, я перечитала раздел про программу риска пять раз. Это описывает паттерн, который я три года пыталась объяснить психологу — и не могла найти слова. А здесь он назван.
+        <div class="tg-time">✓✓ 22:14</div>
+      </div>
+      <div class="tg-msg">
+        <div class="tg-name">PRIMA ✦ KATYA — фрагмент отчёта Артёма</div>
+        <div class="tg-q">«Артём, три вещи блокируют твой денежный поток раньше всего остального: работа без обратной связи и признания, день без физической нагрузки, и незакрытое финансовое обязательство — даже маленькое. Это не метафора. В твоей матрице это буквально перекрывает канал...»</div>
+        <div class="tg-time">стр. 10–13</div>
+      </div>
+      <div class="tg-msg r" style="max-width:360px">
+        <div class="tg-name">Артём — из Торонто</div>
+        Ни один коуч за два года не формулировал это так точно. Я узнал себя в каждом из трёх блоков.
+        <div class="tg-time">✓✓ 09:33</div>
+      </div>
+    </div>
+    <p class="smp-note">Двух одинаковых отчётов не существует. Твой будет содержать твоё имя и разбор именно твоих паттернов.</p>
+  </div>
+</section>
+<!-- ══════════════════════════════════════ -->
+<!-- 7. АВТОР (Brunson)                    -->
+<!-- ══════════════════════════════════════ -->
+<section class="auth-sec reveal">
+  <div class="wrap">
+    <div class="sec-ey">Кто создаёт разбор</div>
+    <div class="auth-grid">
+      <div class="auth-photo">
+        <div class="auth-ph-ph">
+          <div class="auth-ph-ic">🧿</div>
+          <div class="auth-ph-lb">Фото Кати</div>
+        </div>
+        <div class="vid-ov" onclick="alert('Вставь реальное видео — замени этот блок на тег video')">
+          <div class="play-b"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+        </div>
+      </div>
+      <div>
+        <div class="auth-name">Катя Прима</div>
+        <div class="auth-pos">Практикующий нумеролог · 6 лет опыта</div>
+        <p class="auth-txt">Я не предсказываю будущее. Я читаю структуру личности через числовые паттерны в дате рождения.</p>
+        <p class="auth-txt">Я начинала как скептик. Прошла разбор от другого нумеролога — и получила три страницы общих фраз. Это меня злило. Поэтому когда начала делать это сама — поставила себе одно правило: <strong>если клиент не узнаёт себя в каждом абзаце, разбор переделывается.</strong> Без исключений.</p>
+        <p class="auth-txt">За 6 лет — более 2 000 разборов. Предприниматели и мамы в декрете, врачи и дизайнеры, люди которые «в порядке снаружи, но что-то не так».</p>
+        <div class="auth-stats">
+          <div><div class="auth-stat-n">2 000+</div><div class="auth-stat-l">разборов</div></div>
+          <div><div class="auth-stat-n">6 лет</div><div class="auth-stat-l">практики</div></div>
+          <div><div class="auth-stat-n">23</div><div class="auth-stat-l">страны</div></div>
+        </div>
+        <div class="auth-handle">📱 @prima.katya · 47 000 подписчиков</div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════ -->
+<!-- 8b. ВИДЕО ОТЗЫВЫ                      -->
+<!-- ══════════════════════════════════════ -->
+<section class="vr-sec reveal">
+  <div class="vr-head wrap-w">
+    <div>
+      <div class="sec-ey">Video Reviews</div>
+      <h2 class="s">3 000+ человек уже<br><em>узнали себя</em></h2>
+      <p class="sec-lead" style="margin-top:8px">Реальные истории — что изменилось после разбора. Листай или используй стрелки.</p>
+    </div>
+    <div class="vr-nav">
+      <button class="vr-btn" id="vPrev" aria-label="Назад"><svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <button class="vr-btn" id="vNext" aria-label="Вперёд"><svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+  </div>
+  <div class="vr-wrap">
+    <div class="vr-track" id="vTrack">
+      <div class="vr-card">
+        <div class="vr-thumb" onclick="openVid('')">
+          <div class="vr-thumb-bg" style="background:linear-gradient(135deg,#0C4754,#15616E);height:100%"><span style="font-size:56px;opacity:.12;display:flex;align-items:center;justify-content:center;height:100%">🧿</span></div>
+          <div class="vr-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vr-dur">3:02</div>
+        </div>
+        <div class="vr-body">
+          <div class="vr-stars">★★★★★</div>
+          <div class="vr-quote">«Раздел про карьеру — слово в слово то, что я думала»</div>
+          <div class="vr-sub">Блок про деньги перечитала три раза — всё совпало.</div>
+          <div class="vr-auth"><div class="vr-av" style="background:var(--teal)">ВР</div><div><div class="vr-name">Василь Р., 29</div><div class="vr-city">Краков · verified</div></div></div>
+        </div>
+      </div>
+      <div class="vr-card">
+        <div class="vr-thumb" onclick="openVid('')">
+          <div class="vr-thumb-bg" style="background:linear-gradient(135deg,#2d1b4e,#5c3d8f);height:100%"><span style="font-size:56px;opacity:.12;display:flex;align-items:center;justify-content:center;height:100%">🌙</span></div>
+          <div class="vr-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vr-dur">2:30</div>
+        </div>
+        <div class="vr-body">
+          <div class="vr-stars">★★★★★</div>
+          <div class="vr-quote">«Я поняла, откуда берётся постоянное напряжение»</div>
+          <div class="vr-sub">Часть про теневые паттерны — как будто написано обо мне.</div>
+          <div class="vr-auth"><div class="vr-av" style="background:var(--gold-dark)">ІП</div><div><div class="vr-name">Іра П., 35</div><div class="vr-city">Вена · verified</div></div></div>
+        </div>
+      </div>
+      <div class="vr-card">
+        <div class="vr-thumb" onclick="openVid('')">
+          <div class="vr-thumb-bg" style="background:linear-gradient(135deg,#1a3a2a,#2d6b4a);height:100%"><span style="font-size:56px;opacity:.12;display:flex;align-items:center;justify-content:center;height:100%">✨</span></div>
+          <div class="vr-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vr-dur">4:15</div>
+        </div>
+        <div class="vr-body">
+          <div class="vr-stars">★★★★★</div>
+          <div class="vr-quote">«Наконец поняла, почему деньги уходят»</div>
+          <div class="vr-sub">Три блока из раздела про деньги — нашла все три у себя.</div>
+          <div class="vr-auth"><div class="vr-av" style="background:#5DCAA5;color:var(--teal-deep)">НК</div><div><div class="vr-name">Наталья К., 41</div><div class="vr-city">Нью-Йорк · verified</div></div></div>
+        </div>
+      </div>
+      <div class="vr-card">
+        <div class="vr-thumb" onclick="openVid('')">
+          <div class="vr-thumb-bg" style="background:linear-gradient(135deg,#3a1a1a,#7a3030);height:100%"><span style="font-size:56px;opacity:.12;display:flex;align-items:center;justify-content:center;height:100%">🔥</span></div>
+          <div class="vr-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vr-dur">1:58</div>
+        </div>
+        <div class="vr-body">
+          <div class="vr-stars">★★★★★</div>
+          <div class="vr-quote">«Программа риска — это было откровением»</div>
+          <div class="vr-sub">Всегда думал что это слабость. Оказалось — архетип с алгоритмом выхода.</div>
+          <div class="vr-auth"><div class="vr-av" style="background:var(--soft)">МС</div><div><div class="vr-name">Михаил С., 33</div><div class="vr-city">Торонто · verified</div></div></div>
+        </div>
+      </div>
+      <div class="vr-card">
+        <div class="vr-thumb" onclick="openVid('')">
+          <div class="vr-thumb-bg" style="background:linear-gradient(135deg,#0a2a3a,#1a5a7a);height:100%"><span style="font-size:56px;opacity:.12;display:flex;align-items:center;justify-content:center;height:100%">💫</span></div>
+          <div class="vr-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
+          <div class="vr-dur">3:44</div>
+        </div>
+        <div class="vr-body">
+          <div class="vr-stars">★★★★★</div>
+          <div class="vr-quote">«Показала маме — она тоже заказала»</div>
+          <div class="vr-sub">Раздел про семью описал нашу ситуацию точнее, чем я могла объяснить словами.</div>
+          <div class="vr-auth"><div class="vr-av" style="background:var(--gold-dark)">ОЛ</div><div><div class="vr-name">Оля Л., 28</div><div class="vr-city">Лос-Анджелес · verified</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="vr-dots" id="vDots">
+    <div class="vr-dot on" onclick="vGo(0)"></div>
+    <div class="vr-dot" onclick="vGo(1)"></div>
+    <div class="vr-dot" onclick="vGo(2)"></div>
+    <div class="vr-dot" onclick="vGo(3)"></div>
+    <div class="vr-dot" onclick="vGo(4)"></div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════ -->
+<!-- ОФФЕР #1 — ПЕРВОЕ ПРЕДЛОЖЕНИЕ        -->
+<!-- ══════════════════════════════════════ -->
+<section class="offer-mid reveal" id="offer-mid">
+  <div class="wrap">
+    <div class="sec-ey" style="color:var(--gold-light)">Твой оффер</div>
+    <h2 class="s lt" style="text-align:center;margin-bottom:8px">Всё что входит<br>в твой <em>Personal Blueprint</em></h2>
+    <p class="sec-lead lt" style="text-align:center;margin:0 auto 0">Создаётся персонально под твою дату рождения. Двух одинаковых не существует.</p>
+    <div class="offer-box">
+      <div class="offer-top">
+        <div class="offer-top-t">Personal Blueprint · PDF · Русский язык</div>
+        <div class="offer-top-s">Персонально под твою дату · Доставка за 48 часов · Навсегда твой</div>
+      </div>
+      <div class="offer-bd">
+        <div class="offer-items">
+          <div class="offer-item"><span class="offer-ic">✦</span><div><strong>29-страничный PDF</strong> — разбор по 9 разделам от ключевых энергий до миссии</div></div>
+          <div class="offer-item"><span class="offer-ic">✦</span><div><strong>Программа риска</strong> — название, триггеры, 6-шаговый алгоритм выхода</div></div>
+          <div class="offer-item"><span class="offer-ic">✦</span><div><strong>Денежные блоки</strong> — три конкретных паттерна именно твоей матрицы</div></div>
+          <div class="offer-item"><span class="offer-ic">✦</span><div><strong>Ежедневный протокол</strong> — утро, вечер, окружение под твой тип</div></div>
+          <div class="offer-item"><span class="offer-ic">✦</span><div><strong>Твой личный кодекс</strong> — 7 принципов из твоей матрицы</div></div>
+          <div class="offer-item"><span class="offer-ic">✦</span><div><strong>Письмо от Кати</strong> — личное обращение к тебе</div></div>
+        </div>
+        <div class="price-row">
+          <span class="p-old">$97</span>
+          <span class="p-sign">$</span>
+          <span class="p-cur">39</span>
+        </div>
+        <div class="p-once">Единоразовая оплата · Без подписки</div>
+        <div class="offer-cta">
+          <a href="#" class="btn btn-gold" style="font-size:17px;padding:18px 44px">Получить мой Personal Blueprint →</a>
+          <div class="offer-trust">
+            <div class="offer-tr-it">Безопасная оплата</div>
+            <div class="offer-tr-it">Гарантия 7 дней</div>
+            <div class="offer-tr-it">PDF · Русский язык</div>
+            <div class="offer-tr-it">48 часов</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<!-- БОНУСЫ — после Оффера #1              -->
+<!-- ══════════════════════════════════════ -->
+<section class="bonus-sec reveal">
+  <div class="wrap-w">
+    <div class="bonus-header">
+      <div class="bonus-kicker">🎁 Только при заказе сегодня</div>
+      <h2 class="bonus-title">4 бонуса бесплатно —<br><em>уже в твоём разборе</em></h2>
+      <p class="bonus-sub">Каждый написан под твои числа. Не шаблоны.</p>
+    </div>
+    <div class="bonus-grid">
+      <div class="bonus-card">
+        <div class="bonus-badge">FREE</div>
+        <div class="bonus-num">Бонус 01</div>
+        <span class="bonus-icon">✅</span>
+        <div class="bonus-card-title">Чек-лист за 7 дней</div>
+        <div class="bonus-card-en">Your 7-Day Action Plan</div>
+        <div class="bonus-card-desc">Что делать после чтения — день за днём — чтобы увидеть первые результаты.</div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">FREE</div>
+        <div class="bonus-num">Бонус 02</div>
+        <span class="bonus-icon">🃏</span>
+        <div class="bonus-card-title">Карточки аффирмаций</div>
+        <div class="bonus-card-en">Your Personal Affirmation Cards</div>
+        <div class="bonus-card-desc">Написаны специально под твои числа — не общие фразы, а резонирующие с твоей матрицей.</div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">FREE</div>
+        <div class="bonus-num">Бонус 03</div>
+        <span class="bonus-icon">🛤</span>
+        <div class="bonus-card-title">Как не слиться на пути</div>
+        <div class="bonus-card-en">How To Stay On Your Path</div>
+        <div class="bonus-card-desc">Почему люди саботируют себя именно на подъёме — и как это остановить.</div>
+      </div>
+      <div class="bonus-card">
+        <div class="bonus-badge">FREE</div>
+        <div class="bonus-num">Бонус 04</div>
+        <span class="bonus-icon">⚡</span>
+        <div class="bonus-card-title">Гид прорыва недели</div>
+        <div class="bonus-card-en">First Week Breakthrough Guide</div>
+        <div class="bonus-card-desc">4 действия, которые запускают реальные перемены в первые семь дней.</div>
+      </div>
+    </div>
+    <div class="bonus-footer">
+      <span>Personal Blueprint <span class="bf-sep">+</span> <strong>4 бонуса</strong> — всё в одном файле</span>
+      <span class="bf-free">FREE</span>
+    </div>
+  </div>
+</section>
+
+<section class="ba-sec reveal">
+  <div class="wrap">
+    <div class="sec-ey" style="color:var(--gold-light)">Трансформация</div>
+    <h2 class="s lt">До и после того как<br>ты прочитал <em>свой код</em></h2>
+    <div class="ba-grid">
+      <div class="ba-col B">
+        <div class="ba-hd">✗ До разбора</div>
+        <div class="ba-items">
+          <div class="ba-it">«Почему я снова это делаю? Опять то же самое...»</div>
+          <div class="ba-it">Злишься на себя за «недостатки», которые не можешь изменить</div>
+          <div class="ba-it">Деньги уходят — ты не понимаешь куда и почему</div>
+          <div class="ba-it">Один и тот же конфликт с разными людьми</div>
+          <div class="ba-it">«Все советы одинаковые. Ничего не работает именно для меня»</div>
+          <div class="ba-it">Ощущение что живёшь не в полную силу — но непонятно что менять</div>
+        </div>
+      </div>
+      <div class="ba-col A">
+        <div class="ba-hd">✦ После разбора</div>
+        <div class="ba-items">
+          <div class="ba-it">Знаешь <strong>как называется этот паттерн</strong> — и когда именно он включается</div>
+          <div class="ba-it">Понимаешь: это не слабость. <strong>Это энергия не туда</strong> — и её можно перенаправить</div>
+          <div class="ba-it"><strong>Три конкретных блока названы.</strong> Теперь можно работать с каждым</div>
+          <div class="ba-it">Видишь свою слепую зону в отношениях — <strong>и знаешь выход</strong></div>
+          <div class="ba-it">Первый инструмент <strong>созданный именно под твою природу</strong></div>
+          <div class="ba-it">Ясность: что строить сейчас чтобы прийти к масштабу <strong>с чистым столом</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="urg-sec reveal">
+  <div class="wrap">
+    <div class="urg-box">
+      <div class="urg-ic">⏳</div>
+      <div class="urg-t">Катя работает над каждым отчётом лично</div>
+      <div class="urg-s">Не автогенерация — живой разбор. Не больше 20 отчётов в неделю.<br>Заказ сейчас — отчёт готов в течение 48 часов.</div>
+      <div class="urg-spots"><span class="sc" id="sN2">7</span><span class="st">мест осталось на этой неделе</span></div>
+      <div class="prog-bar"><div class="prog-fill"></div></div>
+      <div class="prog-lbl">Занято 13 из 20 мест · Следующий поток — через <span id="dL">3 дня</span></div>
+      <a href="#offer-mid" class="btn btn-teal" style="margin-top:8px">Занять место — $39 →</a>
+    </div>
+  </div>
+</section>
+<!-- ══════════════════════════════════════ -->
+<!-- ОФФЕР #2 — ВТОРОЕ ПРЕДЛОЖЕНИЕ        -->
+<!-- ══════════════════════════════════════ -->
+<section class="offer2-sec reveal" id="offer2">
+  <div class="wrap">
+    <div class="offer2-box">
+      <div class="offer2-left">
+        <div class="offer2-eyebrow">✦ Последний шанс этой недели</div>
+        <div class="offer2-title">Personal Blueprint<br><span class="offer2-price">твой личный разбор</span></div>
+        <div class="offer2-sub">30 страниц · Персонально под тебя · PDF навсегда твой</div>
+        <div class="offer2-items">
+          <div class="offer2-item">✦ Твои ключевые энергии и программа риска</div>
+          <div class="offer2-item">✦ 3 конкретных денежных блока твоей матрицы</div>
+          <div class="offer2-item">✦ Протокол + кодекс + письмо от Кати</div>
+        </div>
+      </div>
+      <div class="offer2-right">
+        <div class="offer2-price-big">
+          <span class="offer2-old">$97</span>
+          <span class="offer2-new">$39</span>
+        </div>
+        <a href="#" class="btn btn-gold" style="width:100%;justify-content:center;font-size:16px;padding:16px 24px;margin-bottom:14px">Получить разбор →</a>
+        <div class="offer2-trust">
+          <div class="o2t">✓ Гарантия возврата 7 дней</div>
+          <div class="o2t">✓ Безопасная оплата</div>
+          <div class="o2t">✓ Доставка PDF за 48 часов</div>
+          <div class="o2t">✓ 4 800+ разборов проведено</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="ups-sec reveal">
+  <div class="wrap-w">
+    <div class="wrap">
+      <div class="sec-ey">Продолжи путь</div>
+      <h2 class="s">Наши другие продукты —<br><em>следующий шаг</em></h2>
+      <p class="sec-lead">Каждый создан как логическое продолжение Blueprint. Можно заказать сразу или после получения основного разбора.</p>
+    </div>
+    <div class="ups-grid">
+      <div class="ups-card">
+        <div class="ups-icon">🗓</div>
+        <div class="ups-bd">
+          <div class="ups-tag">Дополнение к Blueprint</div>
+          <div class="ups-title">Личный Календарь на год</div>
+          <div class="ups-desc">Месяц за месяцем — когда твоя энергия на подъёме, а когда требует особой осторожности в решениях.</div>
+          <ul class="ups-list">
+            <li>12 месяцев с персональными прогнозами энергии</li>
+            <li>Лучшие периоды для запуска, переговоров, отдыха</li>
+            <li>Красные зоны — когда не принимать важных решений</li>
+            <li>PDF · персонально под твою дату · 48 часов</li>
+          </ul>
+          <div class="ups-pr-row">
+            <div class="ups-price">$19</div>
+            <a href="#" class="ups-cta-btn">Добавить →</a>
+          </div>
+        </div>
+      </div>
+      <div class="ups-card feat">
+        <div class="ups-badge">Популярный</div>
+        <div class="ups-icon">💑</div>
+        <div class="ups-bd">
+          <div class="ups-tag">Разбор пары</div>
+          <div class="ups-title">Совместимость двух кодов</div>
+          <div class="ups-desc">Как твой код складывается с кодом партнёра, мамы, ребёнка или делового партнёра. Где синергия, а где — источник конфликта.</div>
+          <ul class="ups-list">
+            <li>Разбор двух матриц и их взаимодействия</li>
+            <li>Зоны притяжения и зоны напряжения в паре</li>
+            <li>Конкретные рекомендации по коммуникации</li>
+            <li>PDF · 15–18 страниц · 48 часов</li>
+          </ul>
+          <div class="ups-pr-row">
+            <div class="ups-price">$29</div>
+            <a href="#" class="ups-cta-btn">Получить →</a>
+          </div>
+        </div>
+      </div>
+      <div class="ups-card">
+        <div class="ups-icon">🎙</div>
+        <div class="ups-bd">
+          <div class="ups-tag">Живой формат</div>
+          <div class="ups-title">Голосовой разбор от Кати</div>
+          <div class="ups-desc">Катя записывает персональное аудио-послание специально для тебя — по твоей матрице, твоим вопросам, твоей ситуации.</div>
+          <ul class="ups-list">
+            <li>15–20 минут персонального аудио от эксперта</li>
+            <li>Ты задаёшь 3 вопроса — Катя отвечает голосом</li>
+            <li>Акцент на самом важном из твоего Blueprint</li>
+            <li>MP3 · доставка за 72 часа</li>
+          </ul>
+          <div class="ups-pr-row">
+            <div class="ups-price">$39</div>
+            <a href="#" class="ups-cta-btn">Заказать →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="ups-note">Все продукты создаются персонально — не шаблоны, не автогенерация.<br>Можно заказать вместе с Blueprint или после получения.</p>
+  </div>
+</section>
+<section class="proof-sec reveal">
+  <div class="wrap-w">
+    <div class="wrap">
+      <div class="sec-ey">Отзывы</div>
+      <h2 class="s">Что говорят те, кто уже<br><em>прочитал свой код</em></h2>
+    </div>
+    <div class="rev-grid">
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">«Я скептик. Купила из любопытства. Когда дошла до раздела про программу риска — у меня перехватило дыхание. <strong>Это описывало паттерн, который я не могла объяснить ни одному психологу за три года.</strong>»</div>
+        <div class="rev-auth"><div class="rev-av">МК</div><div><div class="rev-name">Марина К.</div><div class="rev-city">Нью-Йорк, США</div></div></div>
+        <div class="rev-tag">программа риска</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">«Раздел про деньги точнее любого коуча, которого я нанимал. <strong>Три блока названы конкретно. Я сидел и кивал на каждом.</strong> Ни одна книга по финансовому мышлению не давала такой точности.»</div>
+        <div class="rev-auth"><div class="rev-av" style="background:var(--gold-dark)">АВ</div><div><div class="rev-name">Артём В.</div><div class="rev-city">Торонто, Канада</div></div></div>
+        <div class="rev-tag">денежный блок</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">«Больше всего поразил раздел про отношения с семьёй. <strong>Я никому не рассказывала об этой ситуации — а в отчёте она описана почти дословно.</strong> Показала маме — она тоже заказала.»</div>
+        <div class="rev-auth"><div class="rev-av" style="background:var(--gold)">ЛД</div><div><div class="rev-name">Лена Д.</div><div class="rev-city">Лос-Анджелес, США</div></div></div>
+        <div class="rev-tag">отношения</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">«Перечитала три раза. Каждый раз нахожу что-то новое. <strong>$39 — это лучшие деньги, потраченные на себя за последний год.</strong>»</div>
+        <div class="rev-auth"><div class="rev-av" style="background:var(--teal-light)">ИМ</div><div><div class="rev-name">Ирина М.</div><div class="rev-city">Майами, США</div></div></div>
+        <div class="rev-tag">общее впечатление</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">«Я предприниматель. <strong>Перечитываю раздел про миссию и масштаб каждые несколько месяцев.</strong> Это как сверка курса — возвращаю себя в точку.»</div>
+        <div class="rev-auth"><div class="rev-av" style="background:var(--soft)">ДР</div><div><div class="rev-name">Дмитрий Р.</div><div class="rev-city">Майами, США</div></div></div>
+        <div class="rev-tag">миссия и масштаб</div>
+      </div>
+      <div class="rev-card">
+        <div class="rev-stars">★★★★★</div>
+        <div class="rev-txt">«Впервые что-то объяснило почему у меня такой паттерн с мамой — <strong>и что с этим можно сделать прямо сейчас.</strong> Читать было больно. В хорошем смысле.»</div>
+        <div class="rev-auth"><div class="rev-av" style="background:#5DCAA5;color:var(--teal-deep)">ОМ</div><div><div class="rev-name">Оля М.</div><div class="rev-city">Чикаго, США</div></div></div>
+        <div class="rev-tag">родовой сценарий</div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-c"><div class="stat-n">4 800+</div><div class="stat-l">разборов</div></div>
+      <div class="stat-c"><div class="stat-n">6 лет</div><div class="stat-l">практики</div></div>
+      <div class="stat-c"><div class="stat-n">23</div><div class="stat-l">страны</div></div>
+      <div class="stat-c"><div class="stat-n">⭐ 4.9</div><div class="stat-l">оценка</div></div>
+    </div>
+  </div>
+</section>
+<section class="faq-sec reveal">
+  <div class="wrap">
+    <div class="sec-ey" style="color:var(--gold-light)">Честные вопросы</div>
+    <h2 class="s lt">«Но подождите...»<br><em>Самые частые сомнения</em></h2>
+    <p class="sec-lead lt">Мы знаем, что у тебя есть вопросы. Вот самые честные ответы.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Это то же самое, что гороскоп по знаку зодиака?</span>
+          <span class="faq-ic">+</span>
+        </div>
+        <div class="faq-a">Нет. Гороскоп — один текст для всех, кто родился в одном месяце. Здесь используется конкретная дата, месяц и год рождения. <strong>Два человека, рождённых в один день, но с разницей в год — получат разные отчёты.</strong> Двух одинаковых не существует физически. Это не знак зодиака — это твоя уникальная числовая матрица.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>А вдруг это красивые слова, которые подойдут любому?</span>
+          <span class="faq-ic">+</span>
+        </div>
+        <div class="faq-a">Именно этого я боялась сама, когда начинала. Поэтому в каждом отчёте есть конкретные формулировки — <strong>название твоей программы риска, три конкретных денежных блока, родовой сценарий.</strong> Это не «вы талантливый человек с большим потенциалом». Если ты прочитал и не узнал себя — пишешь нам, и мы возвращаем деньги полностью. Без вопросов.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Это не научно. Я в такое не верю.</span>
+          <span class="faq-ic">+</span>
+        </div>
+        <div class="faq-a">Ты не обязан верить. Это не религия — это инструмент. <strong>Система существует более 5 000 лет.</strong> Многие наши клиенты — аналитики, врачи, инженеры — описывают её как «самый точный портрет себя из всего, что я пробовал». Подходи к этому как к структурированному методу самопознания и проверь на собственном опыте. Гарантия возврата снимает весь риск.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>А вдруг там будет что-то плохое про меня?</span>
+          <span class="faq-ic">+</span>
+        </div>
+        <div class="faq-a">Отчёт честный — мы не скрываем сложные паттерны. Но <strong>каждый сложный паттерн раскрыт вместе с конкретным выходом из него.</strong> Цель не напугать, а дать понимание и инструменты. Клиенты говорят: «читать было больно, но это именно то, что мне нужно было услышать».</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Почему так дёшево? В чём подвох?</span>
+          <span class="faq-ic">+</span>
+        </div>
+        <div class="faq-a">Подвоха нет. <strong>$39 — это сознательное решение:</strong> сделать это доступным для каждого, кто готов честно посмотреть на себя. Один час с психологом — от $100 до $200. Твой Blueprint — 30 страниц, которые ты перечитываешь годами. Навсегда твой. Один раз — $39.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Когда я получу отчёт? Что нужно сделать?</span>
+          <span class="faq-ic">+</span>
+        </div>
+        <div class="faq-a">После оплаты ты получишь подтверждение и анкету — укажешь имя, дату рождения и e-mail. <strong>В течение 48 часов</strong> PDF придёт тебе на почту. Катя создаёт каждый отчёт лично, поэтому чуть дольше автоматики — зато живо и точно.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Что если мне не понравится? Как вернуть деньги?</span>
+          <span class="faq-ic">+</span>
+        </div>
+        <div class="faq-a">Пишешь нам в течение 7 дней после получения отчёта — и мы возвращаем $39 полностью. <strong>Без форм, без объяснений, без «пришлите скриншоты».</strong> Это не просто слова — за 2 000+ разборов возвраты единичны, потому что мы уверены в качестве каждого.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">
+          <span>Нужно ли знать нумерологию чтобы читать отчёт?</span>
+          <span class="faq-ic">+</span>
+        </div>
+        <div class="faq-a">Нет. <strong>Всё написано живым языком</strong> — никаких специальных знаний не нужно. Ты читаешь про себя, а не про теорию. Все термины объяснены внутри отчёта — прямо там, где они появляются.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="days-sec reveal">
+  <div class="wrap">
+    <div class="sec-ey">Твоя трансформация</div>
+    <h2 class="s">Что изменится за<br><em>7 дней после разбора</em></h2>
+    <p class="sec-lead">Большинство клиентов замечают первые сдвиги уже в первые дни — не потому что мы обещаем магию, а потому что понимание своей природы меняет решения.</p>
+
+    <div class="days-track">
+      <div class="days-line"></div>
+
+      <div class="day-item">
+        <div class="day-dot"><span>1</span></div>
+        <div class="day-body">
+          <div class="day-label">День 1 — Получаешь разбор</div>
+          <div class="day-text">Читаешь раздел про свою программу риска. Впервые видишь, как называется то, что ты не мог объяснить годами. Перечитываешь ещё раз.</div>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-dot"><span>2</span></div>
+        <div class="day-body">
+          <div class="day-label">День 2 — Денежный блок</div>
+          <div class="day-text">Находишь три конкретных паттерна, которые перекрывали твой поток. Один из них — тот самый, который ты замечал, но не понимал, почему он возвращается.</div>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-dot"><span>3</span></div>
+        <div class="day-body">
+          <div class="day-label">День 3 — Отношения и семья</div>
+          <div class="day-text">Читаешь про родовой сценарий. Что-то в голове встаёт на место. Звонишь маме или пишешь партнёру — разговор получается другим.</div>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-dot"><span>4</span></div>
+        <div class="day-body">
+          <div class="day-label">День 4 — Ежедневный протокол</div>
+          <div class="day-text">Внедряешь утренний ритуал из раздела протокола. Первый день — непривычно. Второй — замечаешь, что к вечеру больше энергии.</div>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-dot"><span>5</span></div>
+        <div class="day-body">
+          <div class="day-label">День 5 — Кодекс на стене</div>
+          <div class="day-text">Распечатываешь последнюю страницу — 7 принципов под твою природу. Вешаешь рядом с рабочим местом. Перечитываешь раз в несколько дней.</div>
+        </div>
+      </div>
+
+      <div class="day-item">
+        <div class="day-dot"><span>6</span></div>
+        <div class="day-body">
+          <div class="day-label">День 6 — Первое решение по-новому</div>
+          <div class="day-text">Ситуация, которая раньше вызвала бы привычную реакцию — заходишь в неё иначе. Не потому что стараешься. Просто теперь ты знаешь свой механизм.</div>
+        </div>
+      </div>
+
+      <div class="day-item day-item--last">
+        <div class="day-dot day-dot--gold"><span>7</span></div>
+        <div class="day-body">
+          <div class="day-label">День 7 — Пишешь нам</div>
+          <div class="day-text">«Как будто кто-то наконец сказал мне правду обо мне.» Именно это мы слышим чаще всего на седьмой день. Не обещаем — просто так бывает.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="fin-sec">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--gold-light);border-color:rgba(193,154,75,.3);background:rgba(193,154,75,.12);margin-bottom:32px">✦ PRIMA ✦ KATYA ✦</div>
+    <h2>Твой код уже написан.<br><em>Осталось его прочитать.</em></h2>
+    <p class="fin-txt">30 страниц. Персонально под твою дату рождения. Программа риска с алгоритмом выхода. Три денежных блока твоей матрицы. Протокол под твою энергию. И 4 бонуса — бесплатно.</p>
+    <p class="fin-txt">Всё это уже ждёт тебя. Доставка за 48 часов.</p>
+    <div class="fin-multi-rev">
+      <div class="fin-rev-item">
+        <div class="fin-rev-stars">★★★★★</div>
+        <div class="fin-rev-txt">«Перечитываю раздел про миссию каждые несколько месяцев. Это как сверка курса.»</div>
+        <div class="fin-rev-auth">— Дмитрий Р., Майами</div>
+      </div>
+      <div class="fin-rev-item">
+        <div class="fin-rev-stars">★★★★★</div>
+        <div class="fin-rev-txt">«Читать было больно. В хорошем смысле. Впервые что-то объяснило, почему именно этот паттерн.»</div>
+        <div class="fin-rev-auth">— Оля М., Чикаго</div>
+      </div>
+      <div class="fin-rev-item">
+        <div class="fin-rev-stars">★★★★★</div>
+        <div class="fin-rev-txt">«Ни один коуч за два года не формулировал это так точно.»</div>
+        <div class="fin-rev-auth">— Артём В., Торонто</div>
+      </div>
+    </div>
+    <a href="#offer-mid" class="btn btn-gold" style="font-size:18px;padding:20px 48px">Получить свой Blueprint →</a>
+    <p class="fin-trust">🔒 Безопасная оплата · Гарантия возврата 7 дней · PDF · 48 часов · 4 800+ разборов</p>
+  </div>
+</section>
+<footer>
+  <div class="ft-brand">PRIMA ✦ KATYA</div>
+  <div class="ft-links">
+    <a href="#">@prima.katya</a>
+    <a href="#">Политика конфиденциальности</a>
+    <a href="#">Условия возврата</a>
+    <a href="#">Написать нам</a>
+  </div>
+  <div class="ft-copy">© 2025 PRIMA ✦ KATYA · Все права защищены</div>
+</footer>
+
+<script>
+/* STICKY */
+var sb=document.getElementById('sb');
+window.addEventListener('scroll',function(){sb.classList.toggle('on',window.scrollY>500)});
+
+/* REVEAL */
+var ios=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');ios.unobserve(e.target)}})},{threshold:.08});
+document.querySelectorAll('.reveal').forEach(function(r){ios.observe(r)});
+
+/* ARCHETYPES */
+var arcs={1:{n:'Лидер (Маг)',t:'Ты рождён быть первым. Твоя энергия — инициатива и воля. Главная ловушка: начинаешь за двоих, заканчиваешь в одиночку. В полном разборе — почему это происходит и как изменить.'},2:{n:'Интуит (Жрица)',t:'Ты чувствуешь то, что другие не видят. Твоя сила — глубина и чуткость. Главная ловушка: застреваешь между «знаю» и «делаю». В полном разборе — как превратить интуицию в результат.'},3:{n:'Творец (Императрица)',t:'Ты генерируешь идеи и красоту там, где другие видят пустоту. Главная ловушка: распыление. В полном разборе — твой личный фокус и денежный поток.'},4:{n:'Строитель (Император)',t:'Ты создан для структуры и масштаба. Твоя сила — стабильность и системность. Главная ловушка: контроль вместо доверия. В полном разборе — где это блокирует деньги и отношения.'},5:{n:'Наставник (Жрец)',t:'Ты рождён передавать знания и вести людей. Пока знания не передаются — ни деньги, ни порядок не открываются в полную силу. В полном разборе — твоя система передачи.'},6:{n:'Гармонизатор (Влюблённые)',t:'Ты создан для связей и союзов. Главная ловушка: отдаёшь больше, чем получаешь. В полном разборе — где граница и как её выстроить.'},7:{n:'Искатель (Колесница)',t:'Ты движешься через преодоление. Твоя сила — воля и скорость. Главная ловушка: скорость без направления. В полном разборе — твой вектор.'},8:{n:'Трансформатор (Сила)',t:'У тебя огромный внутренний ресурс. Без ежедневного движения он уходит в агрессию или апатию. В полном разборе — как направить эту силу в созидание.'},9:{n:'Мудрец (Отшельник)',t:'Ты рождён для глубины. Главная ловушка: знаешь больше, чем говоришь — и это блокирует деньги и влияние. В полном разборе — твоя зона передачи.'},11:{n:'Провидец (Сила ×2)',t:'Двойной ресурс — двойная ответственность. У тебя есть программа риска, которую важно знать наизусть. В полном разборе — её название, триггеры и 6-шаговый алгоритм выхода.'},22:{n:'Странник (Шут)',t:'Деньги и лёгкость приходят через движение — застой на одном месте дольше 2–3 месяцев работает против тебя. В полном разборе — твой ритм и денежный поток.'}};
+function reduceN(n){while(n>22){var s=0;String(n).split('').forEach(function(d){s+=+d});n=s}return n}
+function doCalc(){
+  var d=+document.getElementById('cDay').value,m=+document.getElementById('cMon').value,y=+document.getElementById('cYr').value;
+  if(!d||!m||!y||d<1||d>31||m<1||m>12||y<1940||y>2005){alert('Введи корректную дату рождения');return}
+  var sum=String(d).split('').concat(String(m).split('')).concat(String(y).split('')).reduce(function(a,b){return a+(+b)},0);
+  var num=reduceN(sum),info=arcs[num]||arcs[9];
+  document.getElementById('cNum').textContent=num;
+  document.getElementById('cName').textContent=info.n;
+  document.getElementById('cTxt').textContent=info.t;
+  var r=document.getElementById('cRes');r.classList.add('show');r.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* TIMER */
+(function(){
+  var end=new Date();end.setHours(end.getHours()+11,end.getMinutes()+47,end.getSeconds()+23);
+  function tick(){
+    var diff=end-new Date();if(diff<=0){end=new Date(Date.now()+86400000);diff=end-new Date()}
+    var h=Math.floor(diff/3600000),mn=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    function p(n){return n<10?'0'+n:n}
+    document.getElementById('tH').textContent=p(h);document.getElementById('tM').textContent=p(mn);document.getElementById('tS').textContent=p(s);
+  }
+  tick();setInterval(tick,1000);
+})();
+
+/* SPOTS */
+(function(){
+  var sp=7;
+  function dec(){if(sp>1&&Math.random()<.3){sp--;document.querySelectorAll('#sN,#sN2').forEach(function(e){e.textContent=sp})}setTimeout(dec,45000+Math.random()*90000)}
+  setTimeout(dec,120000);
+})();
+
+/* INSIDE ACCORDION */
+function toggleIn(el){var o=el.classList.contains('open');document.querySelectorAll('.in-item.open').forEach(function(i){i.classList.remove('open')});if(!o)el.classList.add('open')}
+
+/* FAQ */
+function toggleFaq(btn){var it=btn.parentElement,o=it.classList.contains('open');document.querySelectorAll('.faq-item.open').forEach(function(i){i.classList.remove('open')});if(!o)it.classList.add('open')}
+
+/* VIDEO SLIDER */
+(function(){
+  var track=document.getElementById('vTrack'),dots=document.querySelectorAll('.vr-dot'),cur=0,cw=320;
+  function go(i){var max=document.querySelectorAll('.vr-card').length-Math.max(1,Math.floor(track.parentElement.offsetWidth/cw));i=Math.max(0,Math.min(i,max));cur=i;track.style.transform='translateX(-'+(i*cw)+'px)';dots.forEach(function(d,x){d.classList.toggle('on',x===i)})}
+  document.getElementById('vPrev').onclick=function(){go(cur-1)};
+  document.getElementById('vNext').onclick=function(){go(cur+1)};
+  window.vGo=go;
+  var sx=0;track.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  track.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)go(cur+(dx<0?1:-1))},{passive:true});
+})();
+
+function openVid(url){if(url)window.open(url,'_blank');else alert('Загрузи реальное видео и вставь ссылку в openVid()')}
+</script>
+</body>
+</html>

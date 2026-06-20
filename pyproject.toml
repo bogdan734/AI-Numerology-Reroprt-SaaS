@@ -1,0 +1,14 @@
+[project]
+name = "arcana-report"
+version = "0.4.0"
+description = "Matrix of Destiny (Ladini) PDF report SaaS — calc + AI + PDF + email + payment"
+requires-python = ">=3.11"
+dependencies = ["pypdf", "python-docx", "anthropic", "jinja2"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+api = ["fastapi", "uvicorn", "pydantic[email]"]
+pdf = ["weasyprint"]   # optional: needs native pango/cairo; Chrome is the fallback
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

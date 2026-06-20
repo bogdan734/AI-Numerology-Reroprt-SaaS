@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title data-i18n="meta.title">Personal Blueprint — a personal reading by your date of birth · PRIMA KATYA</title>
+<meta name="description" data-i18n-attr="content" data-i18n="meta.desc" content="A 30-page personal reading by your date of birth. The PRIMA KATYA author's methodology. Ready in 24 hours. Money-back guarantee.">
+<link rel="alternate" hreflang="en" href="https://primakatya.com/">
+<link rel="alternate" hreflang="ru" href="https://primakatya.com/?lang=ru">
+<link rel="alternate" hreflang="x-default" href="https://primakatya.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  /* deeper, matte, complex green */
+  --green:#0C4754; --green-2:#15616E; --green-lo:#06303A; --green-hi:#15616E;
+  --blush:#F8F2E7; --blush-2:#F0E8D4; --blush-3:#E8DBBF; --white:#FCFAF8;
+  --char:#161A17; --char-2:#20251F;
+  --gold:#C19A4B; --gold-2:#E8D49B; --gold-soft:#E8D49B;
+  --ink:#1E2D33; --muted:#6E6A62; --muted-2:#8A857C; --mgreen:rgba(248,242,231,.6); --mgreen-2:rgba(248,242,231,.42);
+  --line:rgba(30,45,51,.13); --line-g:rgba(232,212,155,.18);
+  --sans:'LT Superior','Manrope',-apple-system,BlinkMacSystemFont,sans-serif;
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --r:16px; --rl:26px;
+}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--blush);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden;width:100%;max-width:100%;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+canvas[data-dust]{display:block;width:100%!important;height:100%!important}
+::selection{background:var(--gold);color:var(--green)}
+
+/* matte green surface (flat-ish, subtle depth, NOT bright) */
+.matte{background:linear-gradient(180deg,#15616E 0%,#0C4754 45%,#06303A 100%)}
+.matte-flat{background:#0A3D4A}
+
+/* grain */
+.grain::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;opacity:.4;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain-soft::after{opacity:.18;mix-blend-mode:multiply}
+
+/* glossy sheen (mat+glянец) for dark cards/buttons */
+.gloss{position:relative;isolation:isolate}
+.gloss::before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(135deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 32%,rgba(255,255,255,0) 70%,rgba(232,212,155,.06) 100%)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);filter:blur(6px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s ease}
+.rv.in{opacity:1;transform:none;filter:blur(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.22s}.d3{transition-delay:.34s}.d4{transition-delay:.46s}
+.word{display:inline-block;opacity:0;transform:translateY(.5em);filter:blur(5px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .9s}
+.word.in{opacity:1;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){.rv,.word{opacity:1;transform:none;filter:none;transition:none}*{animation:none!important}}
+
+/* duotone — deeper, more complex */
+.duo{position:relative;overflow:hidden;background:var(--green-lo)}
+.duo img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.5) hue-rotate(108deg) saturate(.6) brightness(.82) contrast(1.04);mix-blend-mode:luminosity;opacity:.95}
+.duo::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(150deg,rgba(6,48,58,.62),rgba(12,71,84,.12) 45%,rgba(232,212,155,.07))}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:13px;font-family:var(--sans);font-size:12px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;padding:17px 30px;cursor:pointer;border:none;border-radius:100px;transition:all .35s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.btn-gold{background:linear-gradient(180deg,#E8D49B,#C19A4B);color:var(--green);box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 10px 26px -12px rgba(193,154,75,.55)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 18px 40px -14px rgba(193,154,75,.7)}
+.btn-green{background:var(--green);color:var(--blush)}
+.btn-green:hover{background:var(--green-2);transform:translateY(-2px)}
+.btn .arr{width:21px;height:21px;border:1px solid currentColor;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .35s}
+.btn:hover .arr{transform:translateX(3px)}
+.btn .arr svg{width:9px;height:9px}
+.glink{display:inline-flex;align-items:center;gap:9px;font-size:13px;letter-spacing:.05em;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px;transition:all .3s}
+.glink:hover{color:var(--green);border-color:var(--green)}
+.glink.og{color:var(--mgreen);border-color:var(--line-g)}.glink.og:hover{color:var(--gold-soft);border-color:var(--gold-soft)}
+
+/* rating stars */
+.stars{color:var(--gold);letter-spacing:2px}
+
+/* ===== top utility bar ===== */
+.topbar{background:var(--char);color:rgba(248,242,231,.7);font-size:11.5px;letter-spacing:.06em;display:flex;align-items:center;justify-content:center;gap:26px;padding:9px 20px;flex-wrap:wrap;position:relative;z-index:61}
+.topbar .ti{display:flex;align-items:center;gap:7px}
+.topbar .ti .stars{font-size:11px}
+.topbar b{color:var(--gold-soft);font-weight:600}
+@media(max-width:680px){.topbar{gap:14px;font-size:10.5px}.topbar .hidem{display:none}}
+
+/* ===== nav ===== */
+nav{position:sticky;top:0;z-index:60;padding:16px 46px;display:flex;align-items:center;justify-content:space-between;background:var(--char);transition:background .4s,padding .4s,box-shadow .4s}
+nav.solid{background:rgba(248,242,231,.9);backdrop-filter:blur(18px);box-shadow:0 1px 0 var(--line);padding:12px 46px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none}
+.logo .w{font-family:var(--serif);font-size:22px;font-weight:500;letter-spacing:.14em;color:var(--blush);transition:color .4s}
+nav.solid .logo .w{color:var(--green)}
+.logo .st{color:var(--gold);font-size:14px;transform:translateY(-1px)}
+.nav-right{display:flex;align-items:center;gap:24px}
+.nav-links{display:flex;gap:22px}
+.nav-links a{font-size:12.5px;letter-spacing:.02em;color:var(--mgreen);text-decoration:none;transition:color .3s}
+nav.solid .nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--green);background:var(--gold);border-radius:100px;padding:11px 22px;transition:all .35s}
+.nav-cta:hover{background:var(--gold-2);transform:translateY(-1px)}
+.lang-switch{display:flex;border:1px solid var(--line-g);border-radius:100px;overflow:hidden}
+nav.solid .lang-switch{border-color:var(--line)}
+.lang-switch button{background:none;border:none;cursor:pointer;font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.08em;padding:7px 11px;color:var(--mgreen);transition:all .3s;line-height:1}
+nav.solid .lang-switch button{color:var(--muted)}
+.lang-switch button.on{background:var(--gold);color:var(--green)}
+@media(max-width:480px){.lang-switch button{padding:6px 9px;font-size:10px}}
+@media(max-width:860px){.nav-links{display:none}nav{padding:14px 18px}nav.solid{padding:11px 18px}}
+@media(max-width:480px){.logo .w{font-size:17px;letter-spacing:.1em}.nav-cta{padding:10px 15px;font-size:10px;letter-spacing:.1em}}
+
+/* ===== HERO (product-led split) ===== */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 40px);display:flex;align-items:center}
+.hero .bg{position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,#13525F 0%,#0C4754 50%,#06303A 100%)}
+.hero .bgphoto{position:absolute;inset:0;z-index:0;opacity:.16}
+.hero .bgphoto img{width:100%;height:100%;object-fit:cover;object-position:70% 30%;filter:grayscale(1) sepia(.5) hue-rotate(108deg) saturate(.5) brightness(.6)}
+.hero canvas.dust{position:absolute;inset:0;z-index:1;pointer-events:none}
+.hero .ring{position:absolute;top:46%;right:-8%;width:min(82vh,760px);height:min(82vh,760px);transform:translateY(-50%);z-index:1;pointer-events:none;opacity:.5}
+.hero .ring circle{fill:none;stroke:rgba(232,212,155,.32);stroke-width:.5;stroke-dasharray:3000;stroke-dashoffset:3000;animation:draw 3s .3s cubic-bezier(.16,1,.3,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.hero-grid{position:relative;z-index:3;max-width:1240px;margin:0 auto;width:100%;padding:80px 46px;display:grid;grid-template-columns:1.05fr .95fr;gap:54px;align-items:center}
+.hero-copy{color:var(--blush)}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+.eyebrow::before{content:'✦'}
+.hero h1{font-family:var(--sans);font-weight:300;font-size:clamp(32px,4.4vw,58px);line-height:1.08;letter-spacing:.01em;text-transform:uppercase;margin-bottom:20px}
+.hero h1 .ser{font-family:var(--serif);font-weight:500;text-transform:none;font-style:italic;letter-spacing:0;color:var(--gold-soft);font-size:1.16em}
+.hero-hook{font-size:clamp(15px,1.4vw,17px);line-height:1.7;color:var(--mgreen);max-width:48ch;margin-bottom:24px}
+.hero-hook b{color:var(--blush);font-weight:500}
+.hero-rate{display:flex;align-items:center;gap:12px;margin-bottom:26px;font-size:13px;color:var(--mgreen)}
+.hero-rate b{color:var(--blush);font-weight:600}
+.hero-cta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px}
+.hero-price-hint{font-size:13px;color:var(--mgreen)}.hero-price-hint b{color:var(--gold-soft);font-family:var(--serif);font-size:20px;font-weight:500}
+.hero-guarantee{font-size:12px;color:var(--mgreen-2);display:flex;align-items:center;gap:8px}
+.hero-guarantee svg{width:15px;height:15px;stroke:var(--gold);fill:none;stroke-width:1.4}
+/* hero product visual */
+.hero-vis{position:relative;display:flex;align-items:center;justify-content:center;min-height:480px}
+.hero-vis .ph{position:relative;z-index:3}
+.hero-vis .pagefloat{position:absolute;z-index:2;width:180px;border-radius:12px;overflow:hidden;box-shadow:0 30px 70px -30px rgba(0,0,0,.6);border:1px solid var(--line-g)}
+.hero-vis .pf1{top:6%;left:-2%;transform:rotate(-7deg)}
+.hero-vis .pf2{bottom:4%;right:-4%;transform:rotate(6deg)}
+.hero-vis .haze{position:absolute;width:120%;height:120%;background:radial-gradient(circle,rgba(232,212,155,.12),transparent 60%);z-index:1}
+.hero-vis .pagefloat img{width:100%;display:block}
+@media(max-width:920px){.hero-grid{grid-template-columns:1fr;gap:40px;padding:70px 22px}.hero-vis{min-height:420px;order:2}.hero-copy{order:1;text-align:center}.eyebrow,.hero-rate,.hero-cta{justify-content:center}.hero-hook{margin-left:auto;margin-right:auto}.hero .ring{right:50%;transform:translate(50%,-50%);opacity:.32}}
+
+/* phone */
+.phone{position:relative;width:266px;aspect-ratio:9/19.3;background:#11140F;border-radius:38px;padding:9px;box-shadow:0 50px 100px -30px rgba(0,0,0,.65),0 0 0 1px rgba(255,255,255,.05)}
+.phone .gloss::before{border-radius:38px}
+.phone-scr{width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative;background:var(--blush)}
+.notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:100px;height:20px;background:#11140F;border-radius:0 0 13px 13px;z-index:5}
+
+/* ===== payment / trust strip ===== */
+.trust{background:var(--char);padding:20px 30px;display:flex;align-items:center;justify-content:center;gap:30px;flex-wrap:wrap;position:relative;z-index:5}
+.pay-badge{height:30px;display:flex;align-items:center;justify-content:center;padding:0 12px;background:rgba(248,242,231,.06);border:1px solid rgba(248,242,231,.1);border-radius:7px}
+.pay-badge svg{height:18px;width:auto}
+.trust-i{display:flex;align-items:center;gap:9px;color:rgba(248,242,231,.62);font-size:12.5px;letter-spacing:.02em}
+.trust-i svg{width:17px;height:17px;stroke:var(--gold);fill:none;stroke-width:1.4;flex-shrink:0}
+.trust-div{width:1px;height:22px;background:rgba(248,242,231,.12)}
+@media(max-width:760px){.trust{gap:16px;padding:18px}.trust-div{display:none}}
+
+/* ===== sections ===== */
+section{padding:118px 46px;position:relative}
+.wrap{max-width:1180px;margin:0 auto}
+.center{text-align:center}.center .label,.center .h2,.center .lead{margin-left:auto;margin-right:auto}
+.label{font-size:11px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:11px;margin-bottom:22px}
+.label::before{content:'✦';color:var(--gold)}
+.label.og{color:var(--gold-soft)}
+.h2{font-family:var(--sans);font-weight:300;font-size:clamp(27px,4vw,50px);line-height:1.13;letter-spacing:.02em;text-transform:uppercase;max-width:20ch}
+.h2 .ser{font-family:var(--serif);font-style:italic;font-weight:500;text-transform:none;letter-spacing:0;color:var(--green);font-size:1.2em}
+.h2.og{color:var(--blush)}.h2.og .ser{color:var(--gold-soft)}
+.lead{font-size:clamp(15px,1.4vw,17.5px);line-height:1.8;color:var(--muted);max-width:62ch}
+.og .lead,.lead.og{color:var(--mgreen)}
+@media(max-width:760px){section{padding:76px 22px}}
+
+/* PROBLEM */
+.problem{background:var(--blush)}
+.problem-mono{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(22px,2.9vw,36px);line-height:1.5;color:var(--muted);max-width:22ch;margin:32px auto 0}
+.problem-mono strong{color:var(--green);font-style:normal;font-weight:400}
+.problem-anchor{text-transform:uppercase;letter-spacing:.05em;font-size:clamp(17px,2.3vw,28px);color:var(--green);margin:40px auto 0;line-height:1.4;max-width:24ch}
+.problem-anchor .ser{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--gold);font-size:1.15em}
+
+/* PRODUCT REVEAL pinned */
+.reveal-pin{position:relative;height:200vh;background:linear-gradient(180deg,#15616E,#0C4754 55%,#06303A)}
+.reveal-sticky{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;color:var(--blush)}
+.reveal-sticky canvas.dust{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.6}
+.reveal-head{position:relative;z-index:3;text-align:center;max-width:740px;padding:0 28px;margin-bottom:46px}
+.pr-cards{position:relative;z-index:3;width:100%;max-width:1120px;padding:0 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.pr-card{background:rgba(248,242,231,.05);border:1px solid var(--line-g);border-radius:var(--r);padding:28px 24px;backdrop-filter:blur(4px)}
+.pr-card .n{font-family:var(--serif);font-size:38px;color:var(--gold-soft);line-height:1;margin-bottom:12px}
+.pr-card h3{font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:14px;color:var(--blush);margin-bottom:11px;line-height:1.3}
+.pr-card p{font-size:13px;line-height:1.7;color:var(--mgreen)}
+@media(max-width:860px){.reveal-pin{height:auto}.reveal-sticky{position:static;height:auto;padding:84px 0}.pr-cards{grid-template-columns:1fr 1fr;gap:13px}.pr-card{opacity:1!important;transform:none!important}}
+@media(max-width:520px){.pr-cards{grid-template-columns:1fr}}
+
+/* ===== HOW IT LOOKS — 3 report mockups ===== */
+.looks{background:var(--blush)}
+.mock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:58px}
+.mock{position:relative;background:var(--white);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;box-shadow:0 30px 60px -36px rgba(12,71,84,.4);transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s}
+.mock:hover{transform:translateY(-6px);box-shadow:0 40px 80px -36px rgba(12,71,84,.5)}
+.mock .page{aspect-ratio:3/4;position:relative;overflow:hidden}
+.mock-cap{padding:18px 22px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mock-cap b{font-family:var(--sans);font-weight:500;text-transform:uppercase;letter-spacing:.04em;font-size:12px;color:var(--green)}
+.mock-cap span{font-size:11px;color:var(--muted-2)}
+.mock-tag{position:absolute;top:14px;left:14px;z-index:4;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-soft);background:rgba(6,48,58,.5);border:1px solid var(--line-g);border-radius:20px;padding:4px 10px;backdrop-filter:blur(3px)}
+.mock-tag.dark{color:var(--green);background:rgba(248,242,231,.8);border-color:var(--line)}
+.page-shot{position:relative;aspect-ratio:92/174;overflow:hidden;background:var(--green-lo)}
+.page-shot.light{background:var(--blush)}
+.page-shot img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+/* mock 1 cover */
+.mk1 .ph{position:absolute;inset:0}.mk1 .ph .duo{position:absolute;inset:0}
+.mk1::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 38%,rgba(6,48,58,.92))}
+.mk1 .cv{position:absolute;left:22px;right:22px;bottom:22px;z-index:3;color:var(--blush)}
+.mk1 .cv .eb{font-size:8.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:8px}
+.mk1 .cv .ti{font-family:var(--sans);font-weight:300;text-transform:uppercase;letter-spacing:.05em;font-size:24px;line-height:1.05}
+.mk1 .cv .ti .ser{font-family:var(--serif);font-style:italic;text-transform:none;color:var(--gold-soft);font-size:1.3em}
+.mk1 .cv .arc{margin-top:12px;display:inline-block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-g);border-radius:20px;padding:4px 11px;color:var(--gold-soft)}
+/* mock 2 insight */
+.mk2 .page{background:var(--blush);padding:48px 24px 26px}
+.mk2 .h{font-family:var(--serif);font-style:italic;font-size:22px;color:var(--green);margin-bottom:14px;line-height:1.2}
+.mk2 .ln{height:6px;border-radius:4px;background:var(--blush-3);margin-bottom:8px}.mk2 .ln.m{width:90%}.mk2 .ln.s{width:64%}
+.mk2 .pull{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--gold);border-left:2px solid var(--gold);padding-left:12px;margin:16px 0;line-height:1.35}
+.mk2 .bars{margin-top:18px;display:flex;flex-direction:column;gap:11px}
+.mk2 .bar{display:flex;align-items:center;gap:10px}
+.mk2 .bar .bl{font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted-2);width:74px;flex-shrink:0}
+.mk2 .bar .bt{flex:1;height:5px;border-radius:5px;background:var(--blush-3);overflow:hidden}
+.mk2 .bar .bf{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--green-2),var(--gold))}
+/* mock 3 timeline */
+.mk3 .page{background:var(--green);padding:48px 24px 26px;color:var(--blush)}
+.mk3 .h{font-weight:300;text-transform:uppercase;letter-spacing:.05em;font-size:14px;color:var(--blush);margin-bottom:6px}
+.mk3 .sub{font-size:10px;color:var(--mgreen-2);margin-bottom:18px}
+.mk3 .chart{width:100%}
+.mk3 .chart .area{fill:url(#g3);opacity:.55}
+.mk3 .chart .ln{fill:none;stroke:var(--gold-soft);stroke-width:1.5}
+.mk3 .chart .dot{fill:var(--gold)}
+.mk3 .yrs{display:flex;justify-content:space-between;margin-top:8px;font-size:8px;color:var(--mgreen-2);letter-spacing:.04em}
+.mk3 .matrix{margin-top:18px;display:flex;align-items:center;gap:14px}
+.mk3 .matrix svg{width:64px;height:64px;flex-shrink:0}
+.mk3 .matrix svg *{stroke:var(--gold-soft);fill:none;stroke-width:.8}
+.mk3 .matrix .mt{font-size:10px;line-height:1.5;color:var(--mgreen)}
+@media(max-width:860px){.mock-grid{grid-template-columns:1fr;max-width:380px;margin-left:auto;margin-right:auto}}
+
+/* MODULES */
+.mods{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:54px;text-align:left}
+.mod{background:rgba(248,242,231,.05);border:1px solid var(--line-g);border-radius:var(--r);padding:26px 30px;display:flex;gap:18px;align-items:flex-start;transition:background .35s,border-color .35s}
+.mod:hover{background:rgba(248,242,231,.08);border-color:rgba(232,212,155,.36)}
+.mod-n{font-family:var(--serif);font-size:22px;color:var(--gold-soft);flex-shrink:0;width:28px;padding-top:2px}
+.mod-t{font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:14px;color:var(--blush);margin-bottom:7px}
+.mod-d{font-size:13px;line-height:1.7;color:var(--mgreen)}
+@media(max-width:760px){.mods{grid-template-columns:1fr}}
+
+/* HOW steps */
+.how{background:var(--blush)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:58px}
+.step{background:var(--white);border:1px solid var(--line);border-radius:var(--rl);padding:44px 34px;text-align:center;transition:transform .4s,box-shadow .4s}
+.step:hover{transform:translateY(-4px);box-shadow:0 24px 50px -28px rgba(12,71,84,.3)}
+.step-ic{width:54px;height:54px;border:1px solid var(--line);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.step-ic svg{width:23px;height:23px;stroke:var(--gold);fill:none;stroke-width:1.3}
+.step-n{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:11px}
+.step-t{font-weight:400;text-transform:uppercase;letter-spacing:.03em;font-size:16px;margin-bottom:11px;color:var(--green)}
+.step-d{font-size:14px;line-height:1.8;color:var(--muted)}
+@media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* AUTHOR — balanced, condensed, credibility */
+.author{background:var(--blush-2);padding:0;overflow:hidden}
+.author-grid{display:grid;grid-template-columns:.8fr 1.2fr;align-items:stretch}
+.author-photo{position:relative;min-height:560px}
+.author-photo .ring{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;pointer-events:none}
+.author-photo .ring svg{width:78%;height:78%}.author-photo .ring circle{fill:none;stroke:rgba(248,242,231,.4);stroke-width:.5}
+.author-sig{position:absolute;left:32px;bottom:28px;z-index:2;font-family:var(--serif);font-style:italic;font-size:28px;color:var(--blush);text-shadow:0 2px 18px rgba(0,0,0,.4)}
+.author-body{background:var(--green);color:var(--blush);padding:clamp(40px,5vw,68px);position:relative;display:flex;flex-direction:column;justify-content:center}
+.author-name{font-weight:300;text-transform:uppercase;letter-spacing:.07em;font-size:clamp(26px,3.2vw,38px);margin:6px 0 4px;color:var(--blush)}
+.author-role{font-family:var(--serif);font-style:italic;font-size:18px;color:var(--gold-soft);margin-bottom:26px}
+.author-bio{font-size:14.5px;line-height:1.85;color:var(--mgreen);margin-bottom:26px;position:relative;z-index:2;max-width:54ch}
+.author-quote{border-left:2px solid var(--gold);padding-left:22px;font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.5;color:var(--blush);margin-bottom:30px;position:relative;z-index:2;max-width:46ch}
+.author-stats{display:grid;grid-template-columns:repeat(3,auto);gap:36px;position:relative;z-index:2;justify-content:start}
+.author-stat .n{font-family:var(--serif);font-size:32px;color:var(--gold-soft);line-height:1}
+.author-stat .l{font-size:12px;color:var(--mgreen-2);margin-top:5px}
+@media(max-width:860px){.author-grid{grid-template-columns:1fr}.author-photo{min-height:440px}}
+
+/* BAND */
+.band{position:relative;min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;background:var(--green-lo)}
+.band .duo{position:absolute;inset:0;opacity:.42}
+.band .ring{position:absolute;top:50%;left:50%;width:min(78vh,620px);height:min(78vh,620px);transform:translate(-50%,-50%);z-index:2;pointer-events:none}
+.band .ring circle{fill:none;stroke:rgba(232,212,155,.28);stroke-width:.5}
+.band-inner{position:relative;z-index:3;max-width:780px;padding:96px 28px}
+.band-q{font-family:var(--serif);font-weight:300;font-size:clamp(24px,3.4vw,44px);line-height:1.32;color:var(--blush)}
+.band-q em{font-style:italic;color:var(--gold-soft)}
+.band-sub{font-size:14px;color:var(--mgreen);margin-top:24px;max-width:54ch;margin-left:auto;margin-right:auto;line-height:1.85}
+
+/* ===== PROOF: video reviews ===== */
+.vrev{background:var(--blush)}
+.vr-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:42px}
+.vr-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;cursor:grab;scrollbar-width:thin}
+.vr-track::-webkit-scrollbar{height:3px}.vr-track::-webkit-scrollbar-track{background:var(--blush-3)}.vr-track::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+.vr-card{flex:0 0 298px;scroll-snap-align:start;background:var(--white);border:1px solid var(--line);border-radius:var(--rl);overflow:hidden;transition:transform .4s,box-shadow .4s}
+.vr-card:hover{transform:translateY(-5px);box-shadow:0 28px 56px -30px rgba(12,71,84,.32)}
+.vr-thumb{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden}
+.vr-thumb .duo{position:absolute;inset:0}
+.vr-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(248,242,231,.92);display:flex;align-items:center;justify-content:center;z-index:3;transition:all .3s}
+.vr-card:hover .vr-play{background:var(--gold);transform:translate(-50%,-50%) scale(1.08)}
+.vr-play svg{width:17px;height:17px;fill:var(--green);margin-left:3px}
+.vr-dur{position:absolute;bottom:10px;right:10px;z-index:3;background:rgba(6,48,58,.72);color:var(--blush);font-size:11px;padding:3px 8px;border-radius:20px}
+.vr-body{padding:22px}
+.vr-hl{font-family:var(--serif);font-size:18px;color:var(--green);line-height:1.32;margin:11px 0 9px}
+.vr-tx{font-size:13px;color:var(--muted);line-height:1.65;margin-bottom:15px}
+.vr-auth{display:flex;align-items:center;gap:11px}
+.vr-av{width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid var(--line)}
+.vr-av .duo{position:absolute;inset:0}.vr-av-wrap{position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;flex-shrink:0}
+.vr-nm{font-size:12.5px;font-weight:600;color:var(--ink)}
+.vr-bd{font-size:10px;color:var(--green);display:flex;align-items:center;gap:4px;margin-top:2px}.vr-bd::before{content:'✦';color:var(--gold);font-size:8px}
+.vr-nav{display:flex;gap:10px;margin-top:26px}
+.vr-btn{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--green);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:all .3s}
+.vr-btn:hover{background:var(--green);border-color:var(--green);color:var(--blush)}
+@media(max-width:760px){.vr-card{flex:0 0 258px}}
+
+/* ===== PROOF: testimonial wall (photo + letter) ===== */
+.wall{background:var(--green);color:var(--blush)}
+.wall-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:52px;text-align:left}
+.tcard{background:rgba(248,242,231,.05);border:1px solid var(--line-g);border-radius:var(--rl);padding:26px;display:flex;flex-direction:column;gap:16px;transition:background .35s,transform .4s}
+.tcard:hover{background:rgba(248,242,231,.09);transform:translateY(-4px)}
+.tcard.feat{grid-row:span 2;background:rgba(232,212,155,.08)}
+.tcard .stars{font-size:13px;letter-spacing:2px}
+.tcard .ltr{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.5;color:var(--blush)}
+.tcard.feat .ltr{font-size:21px}
+.tcard .who{display:flex;align-items:center;gap:13px;margin-top:auto}
+.tcard .ava{position:relative;width:48px;height:48px;border-radius:50%;overflow:hidden;flex-shrink:0;border:1px solid var(--line-g)}
+.tcard .nm{font-size:13.5px;font-weight:600;color:var(--blush)}
+.tcard .lc{font-size:11.5px;color:var(--mgreen-2);margin-top:2px;display:flex;align-items:center;gap:5px}
+.tcard .lc::before{content:'✦';color:var(--gold);font-size:8px}
+.tcard .shot{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3}
+@media(max-width:860px){.wall-grid{grid-template-columns:1fr 1fr}.tcard.feat{grid-row:auto}}
+@media(max-width:560px){.wall-grid{grid-template-columns:1fr}}
+
+/* ===== GUARANTEE ===== */
+.guarantee{background:var(--blush)}
+.guar-card{max-width:920px;margin:0 auto;background:var(--white);border:1px solid var(--line);border-radius:var(--rl);padding:clamp(34px,4vw,56px);display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+.guar-seal{width:118px;height:118px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;background:radial-gradient(circle,#fff,var(--blush))}
+.guar-seal svg{width:50px;height:50px;stroke:var(--gold);fill:none;stroke-width:1.2}
+.guar-seal::before{content:'';position:absolute;inset:7px;border:1px dashed rgba(193,154,75,.5);border-radius:50%}
+.guar-h{font-weight:400;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(18px,2.2vw,24px);color:var(--green);margin-bottom:12px}
+.guar-h .ser{font-family:var(--serif);font-style:italic;text-transform:none;letter-spacing:0;color:var(--gold);font-size:1.15em}
+.guar-p{font-size:15px;line-height:1.8;color:var(--muted)}
+@media(max-width:680px){.guar-card{grid-template-columns:1fr;text-align:center;gap:24px}.guar-seal{margin:0 auto}}
+
+/* OFFER */
+.offer{background:var(--blush-2)}
+.offer-grid{display:grid;grid-template-columns:1fr .82fr;gap:60px;align-items:start;margin-top:46px;text-align:left}
+.offer-list{list-style:none}
+.offer-list li{display:flex;gap:13px;align-items:flex-start;font-size:15px;color:var(--ink);padding:13px 0;border-bottom:1px solid var(--line)}
+.offer-list li::before{content:'✦';color:var(--gold);font-size:10px;flex-shrink:0;margin-top:5px}
+.offer-ih{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.price-card{background:linear-gradient(180deg,#15616E,#0C4754 70%);color:var(--blush);padding:44px;border-radius:var(--rl);position:sticky;top:96px;overflow:hidden}
+.price-card .label{margin-bottom:16px}
+.price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;position:relative;z-index:2}
+.price-v{font-family:var(--serif);font-weight:500;font-size:66px;line-height:.9;color:var(--blush)}
+.price-old{font-family:var(--serif);font-size:25px;color:rgba(248,242,231,.32);text-decoration:line-through}
+.price-save{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--green);background:var(--gold-soft);border-radius:20px;padding:3px 10px;align-self:center}
+.price-sub{font-size:13px;color:var(--mgreen);margin-bottom:24px;position:relative;z-index:2}
+.price-card .btn{width:100%;margin-bottom:12px;position:relative;z-index:2}
+.bonus{background:rgba(232,212,155,.08);border:1px solid var(--line-g);border-radius:var(--r);padding:20px;margin:16px 0;position:relative;z-index:2}
+.bonus-h{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:12px;display:flex;justify-content:space-between}
+.bonus-h .v{color:var(--mgreen-2);text-decoration:line-through;font-family:var(--serif);text-transform:none;letter-spacing:0}
+.bonus-i{font-size:13px;color:var(--mgreen);line-height:1.95;display:flex;gap:9px}.bonus-i .ck{color:var(--gold);flex-shrink:0}
+.price-pay{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;position:relative;z-index:2;flex-wrap:wrap}
+.price-pay .pay-badge{height:26px;background:rgba(248,242,231,.08)}.price-pay .pay-badge svg{height:15px}
+.price-note{font-size:12px;color:rgba(248,242,231,.5);text-align:center;line-height:1.6;margin-top:12px;position:relative;z-index:2}
+@media(max-width:860px){.offer-grid{grid-template-columns:1fr;gap:36px}.price-card{position:static}}
+
+/* FAQ */
+.faq{background:var(--blush)}
+.faq-list{max-width:840px;margin:42px auto 0;text-align:left}
+.faq-item{border-bottom:1px solid var(--line)}
+.faq-q{font-family:var(--serif);font-size:22px;color:var(--green);padding:26px 0 24px;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;list-style:none}
+.faq-q::-webkit-details-marker{display:none}
+.faq-chev{width:18px;height:18px;flex-shrink:0;stroke:var(--gold);fill:none;stroke-width:1.6;transition:transform .35s}
+details[open] .faq-chev{transform:rotate(180deg)}
+.faq-a{font-size:15px;line-height:1.85;color:var(--muted);padding-bottom:26px;max-width:72ch}
+
+/* FINAL */
+.final{position:relative;text-align:center;overflow:hidden;padding:140px 46px;background:linear-gradient(180deg,#15616E,#0C4754 55%,#06303A);color:var(--blush)}
+.final .duo{position:absolute;inset:0;opacity:.18}
+.final canvas.dust{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.6}
+.final .ring{position:absolute;top:50%;left:50%;width:min(82vh,680px);height:min(82vh,680px);transform:translate(-50%,-50%);z-index:1;pointer-events:none}
+.final .ring circle{fill:none;stroke:rgba(232,212,155,.24);stroke-width:.5}
+.final-inner{position:relative;z-index:3;max-width:760px;margin:0 auto}
+.final-anchor{font-family:var(--serif);font-style:italic;font-size:clamp(18px,2.1vw,25px);color:var(--gold-soft);margin-bottom:38px}
+.final-sub{font-size:15px;color:var(--mgreen);max-width:46ch;margin:0 auto 40px;line-height:1.8}
+.final-pay{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--char);border-top:1px solid rgba(232,212,155,.12)}
+.foot{max-width:1180px;margin:0 auto;padding:62px 46px 34px;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:42px}
+.foot-logo{font-family:var(--serif);font-size:22px;letter-spacing:.14em;color:var(--blush);margin-bottom:13px}.foot-logo .st{color:var(--gold)}
+.foot-desc{font-size:13px;color:rgba(248,242,231,.45);line-height:1.7;max-width:32ch;margin-bottom:18px}
+.foot-pay{display:flex;gap:8px;flex-wrap:wrap}
+.foot-h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(248,242,231,.35);margin-bottom:15px}
+.foot a{display:block;font-size:13px;color:rgba(248,242,231,.6);text-decoration:none;margin-bottom:11px;transition:color .25s}
+.foot a:hover{color:var(--gold-soft)}
+.foot-bottom{max-width:1180px;margin:0 auto;padding:22px 46px;border-top:1px solid rgba(232,212,155,.1);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.foot-copy{font-size:12px;color:rgba(248,242,231,.32)}.foot-note{font-size:11px;color:rgba(248,242,231,.2)}
+@media(max-width:860px){.foot{grid-template-columns:1fr 1fr;gap:30px;padding:48px 22px 30px}.foot-bottom{padding:20px 22px}}
+@media(max-width:480px){.foot{grid-template-columns:1fr}}
+
+/* STICKY */
+.sticky{position:fixed;bottom:0;left:0;right:0;z-index:80;background:rgba(6,48,58,.96);backdrop-filter:blur(12px);border-top:1px solid var(--gold);padding:13px 46px;display:flex;align-items:center;justify-content:center;gap:22px;flex-wrap:wrap;transform:translateY(120%);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.sticky.show{transform:none}
+.sticky-tx{font-family:var(--serif);font-size:18px;color:var(--blush)}.sticky-tx em{font-style:italic;color:var(--gold-soft)}
+.sticky-tx b{font-family:var(--sans);font-size:13px;font-weight:600;color:var(--gold-soft);font-style:normal}
+.sticky-x{background:none;border:none;color:rgba(248,242,231,.4);font-size:20px;cursor:pointer;line-height:1;padding:4px}.sticky-x:hover{color:var(--blush)}
+@media(max-width:760px){.sticky{padding:11px 16px;gap:12px}.sticky-tx{font-size:13px}.sticky-tx .hidem{display:none}}
+
+/* --- v3 visual treatments grafted on the previous landing structure --- */
+:root{--gold-light:#E8D49B}
+.section .eyebrow,.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(193,154,75,.15);border:1px solid rgba(193,154,75,.32);color:#C19A4B;font-size:11px;font-weight:600;letter-spacing:2.5px;text-transform:uppercase;padding:6px 16px;border-radius:50px;margin-bottom:24px}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--gold-light,#E8D49B)}
+.problem{background:#F0E8D4}
+.problem h2,.problem h1{color:#0C4754}
+.matte{background:#06303A}
+.matte h2,.matte p{color:#F8F2E7}
+.band,.final{background:radial-gradient(120% 80% at 50% 20%,#15616E,#0C4754 55%,#06303A)!important;color:#F8F2E7}
+.band h2,.band p,.final h2,.final p{color:#F8F2E7}
+.final h2 em{color:#E8D49B}
+.looks h2,.how h2,.faq h2,.author h2{color:#0C4754}
+.btn,.cta,.cta-primary,.cta-gold{background:linear-gradient(180deg,#D8B466,#C19A4B);color:#06303A;font-weight:700;border-radius:999px;padding:16px 36px;box-shadow:0 6px 22px rgba(193,154,75,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover,.cta:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(193,154,75,.45)}
+/* mobile: heavier readability bump */
+@media (max-width:640px){
+ body{font-size:16px}
+ h1{font-size:34px;line-height:1.1}
+ h2{font-size:26px;line-height:1.15}
+ p{font-size:16px;line-height:1.62}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP UTILITY BAR -->
+<div class="topbar">
+  <span class="ti"><span class="stars">★★★★★</span> <b>4.9</b>/5 · <span data-i18n="top.count">3 000+ разборов</span></span>
+  <span class="ti hidem" data-i18n="top.fast">✦ Готово за 24 часа</span>
+  <span class="ti" data-i18n="top.guarantee">Гарантия возврата 14 дней</span>
+  <span class="ti hidem" data-i18n="top.ssl">Оплата защищена SSL</span>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#top" class="logo"><span class="w">PRIMA</span><span class="st">✦</span><span class="w">KATYA</span></a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#looks" data-i18n="nav.looks">Как выглядит</a>
+      <a href="#proof" data-i18n="nav.reviews">Отзывы</a>
+      <a href="#offer" data-i18n="nav.price">Цена</a>
+      <a href="#faq" data-i18n="nav.faq">Вопросы</a>
+    </div>
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on">EN</button>
+      <button type="button" data-lang="ru">RU</button>
+    </div>
+    <a href="#offer" class="nav-cta" data-i18n="nav.cta">Получить разбор</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero grain" id="top">
+  <div class="bg"></div>
+  <div class="bgphoto"><img src="img/kate-hero.jpg" alt=""></div>
+  <canvas class="dust" data-dust></canvas>
+  <svg class="ring" viewBox="0 0 1000 1000"><circle cx="500" cy="500" r="475"/></svg>
+  <div class="hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow" data-i18n="hero.eyebrow">Personal Blueprint · персональный разбор</span>
+      <h1 data-split data-i18n="hero.h1">Узнай, как ты <span class="ser">устроена внутри</span> — за 24 часа</h1>
+      <p class="hero-hook rv" data-i18n="hero.hook">30-страничный персональный разбор по дате рождения. Почему ты повторяешь одни и те же сценарии в отношениях, деньгах и работе — и что с этим делать. <b>Не гороскоп. Инструкция к себе.</b></p>
+      <div class="hero-rate rv d1"><span class="stars">★★★★★</span><span data-i18n="hero.rate"><b>4.9</b>/5 · более <b>3 000</b> разборов</span></div>
+      <div class="hero-cta rv d1">
+        <a href="#offer" class="btn btn-gold gloss" data-i18n="hero.cta">Получить мой разбор <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8 4l4 4-4 4"/></svg></span></a>
+        <span class="hero-price-hint" data-i18n="hero.priceHint">всего <b>$39</b> · <s style="opacity:.5">$150</s></span>
+      </div>
+      <div class="hero-guarantee rv d2"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg> <span data-i18n="hero.guarantee">Гарантия возврата 14 дней · доставка на почту</span></div>
+    </div>
+    <div class="hero-vis rv d1">
+      <div class="haze"></div>
+      <div class="pagefloat pf1"><img src="img/report/page3.png?v=6" data-i18n="img.p3" data-i18n-attr="src" alt="страница разбора — цитата и практика"></div>
+      <div class="ph">
+        <div class="phone gloss">
+          <div class="phone-scr">
+            <div class="notch"></div>
+            <img src="img/report/page1.png?v=6" data-i18n="img.cover" data-i18n-attr="src" alt="Персональный разбор — обложка" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0">
+          </div>
+        </div>
+      </div>
+      <div class="pagefloat pf2"><img src="img/report/ex2_cover.png?v=6" data-i18n="img.ex2" data-i18n-attr="src" alt="страница разбора — обложка"></div>
+    </div>
+  </div>
+</header>
+
+<!-- PAYMENT / TRUST STRIP -->
+<div class="trust">
+  <div class="trust-i"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg> <span data-i18n="trust.secure">Оплата защищена</span></div>
+  <div class="pay-badge" title="Visa"><svg viewBox="0 0 48 16"><text x="0" y="13" font-family="Manrope,sans-serif" font-size="14" font-style="italic" font-weight="700" fill="#E8D49B" letter-spacing="1">VISA</text></svg></div>
+  <div class="pay-badge" title="Mastercard"><svg viewBox="0 0 40 24"><circle cx="16" cy="12" r="9" fill="#C19A4B" opacity=".9"/><circle cx="26" cy="12" r="9" fill="#E8D49B" opacity=".6"/></svg></div>
+  <div class="pay-badge" title="American Express"><svg viewBox="0 0 54 16"><text x="0" y="13" font-family="Manrope,sans-serif" font-size="11" font-weight="700" fill="#E8D49B" letter-spacing=".5">AMEX</text></svg></div>
+  <div class="pay-badge" title="PayPal"><svg viewBox="0 0 60 16"><text x="0" y="13" font-family="Manrope,sans-serif" font-size="13" font-style="italic" font-weight="700" fill="#E8D49B">PayPal</text></svg></div>
+  <div class="trust-div"></div>
+  <div class="trust-i"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/></svg> <span data-i18n="trust.guar">Гарантия 14 дней</span></div>
+  <div class="trust-i"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> <span data-i18n="trust.delivery">Доставка за 24ч</span></div>
+</div>
+
+<!-- PROBLEM -->
+<section class="problem center">
+  <div class="wrap">
+    <div class="rv"><span class="label" data-i18n="problem.label">Знакомо?</span></div>
+    <p class="problem-mono rv d1" data-i18n="problem.mono">Снаружи — <strong>всё под контролем.</strong> А внутри иногда — «я живу немного не свою жизнь».</p>
+    <div class="problem-anchor rv d2" data-i18n="problem.anchor">Это не про обстоятельства. Это про то, <span class="ser">как ты устроена.</span></div>
+  </div>
+</section>
+
+<!-- PRODUCT REVEAL pinned -->
+<section class="reveal-pin grain" id="reveal-pin">
+  <div class="reveal-sticky">
+    <canvas class="dust" data-dust></canvas>
+    <div class="reveal-head">
+      <span class="label og" data-i18n="reveal.label">Что даёт разбор</span>
+      <h2 class="h2 og center" data-i18n="reveal.h2">Четыре ответа, <span class="ser">которые меняют всё</span></h2>
+      <p class="lead center" style="margin:20px auto 0" data-i18n="reveal.lead">Персональный разбор отвечает на вопросы, на которые годами нет ответа — конкретно про тебя, по твоей дате рождения.</p>
+    </div>
+    <div class="pr-cards" id="pr-cards">
+      <div class="pr-card gloss"><div class="n">01</div><h3 data-i18n="reveal.c1t">Как ты устроена</h3><p data-i18n="reveal.c1d">Твоя природа и способ принимать решения — система, которая определяет всё остальное.</p></div>
+      <div class="pr-card gloss"><div class="n">02</div><h3 data-i18n="reveal.c2t">Почему повторяются сценарии</h3><p data-i18n="reveal.c2d">Поведенческие и теневые паттерны — почему одно и то же случается снова и снова.</p></div>
+      <div class="pr-card gloss"><div class="n">03</div><h3 data-i18n="reveal.c3t">Где ты сейчас в цикле</h3><p data-i18n="reveal.c3d">Анализ личного года — что происходит внутри прямо сейчас и как это использовать.</p></div>
+      <div class="pr-card gloss"><div class="n">04</div><h3 data-i18n="reveal.c4t">Что мешает раскрыться</h3><p data-i18n="reveal.c4d">Внутренние конфликты и блоки — то, что незаметно работает против тебя.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT LOOKS — 3 report mockups -->
+<section class="looks center" id="looks">
+  <div class="wrap">
+    <div class="rv"><span class="label" data-i18n="looks.label">Как выглядит твой разбор</span></div>
+    <h2 class="h2 center rv d1" data-i18n="looks.h2">30 страниц, написанных <span class="ser">лично для тебя</span></h2>
+    <p class="lead center rv d2" style="margin:20px auto 0" data-i18n="looks.lead">Mobile-first формат — открываешь с телефона. Не сухие трактовки, а живой нарратив с картами личности, инсайтами и таймлайном жизненных циклов.</p>
+    <p class="lead center rv d2" style="margin:6px auto 0;font-size:13px;color:var(--muted-2)" data-i18n="looks.note">Реальные страницы из примера разбора (дата 26.05.1988) — не макет.</p>
+    <div class="mock-grid">
+      <!-- real report pages -->
+      <article class="mock rv d1">
+        <div class="page-shot"><span class="mock-tag" data-i18n="looks.t1">Обложка</span><img src="img/report/page1.png?v=6" data-i18n="img.cover" data-i18n-attr="src" alt="Разбор — обложка с матрицей по дате рождения"></div>
+        <div class="mock-cap"><b data-i18n="looks.c1">Обложка</b><span data-i18n="looks.c1s">матрица · 7 зон</span></div>
+      </article>
+      <article class="mock rv d2">
+        <div class="page-shot light"><span class="mock-tag dark" data-i18n="looks.t2">Зона Личности</span><img src="img/report/page2.png?v=6" data-i18n="img.p2" data-i18n-attr="src" alt="Разбор — страница зоны Личности, живой текст"></div>
+        <div class="mock-cap"><b data-i18n="looks.c2">Живой разбор</b><span data-i18n="looks.c2s">текст голосом Кати</span></div>
+      </article>
+      <article class="mock rv d3">
+        <div class="page-shot"><span class="mock-tag" data-i18n="looks.t3">Напутствие</span><img src="img/report/page16.png?v=6" data-i18n="img.p16" data-i18n-attr="src" alt="Разбор — закрытие, личное напутствие"></div>
+        <div class="mock-cap"><b data-i18n="looks.c3">Закрытие</b><span data-i18n="looks.c3s">личное напутствие</span></div>
+      </article>
+    </div>
+    <div class="rv d3" style="margin-top:46px"><a href="#offer" class="btn btn-green" data-i18n="looks.cta">Получить свой разбор <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8 4l4 4-4 4"/></svg></span></a></div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="matte grain center">
+  <div class="wrap og">
+    <div class="rv"><span class="label og" data-i18n="mod.label">Что внутри</span></div>
+    <h2 class="h2 og center rv d1" data-i18n="mod.h2">Семь зон <span class="ser">персонального анализа</span></h2>
+    <div class="mods">
+      <div class="mod gloss rv d1"><div class="mod-n">01</div><div><div class="mod-t" data-i18n="mod.1t">Кто ты по природе</div><div class="mod-d" data-i18n="mod.1d">Как устроена твоя внутренняя система и что влияет на решения.</div></div></div>
+      <div class="mod gloss rv d1"><div class="mod-n">02</div><div><div class="mod-t" data-i18n="mod.2t">Эмоциональные реакции</div><div class="mod-d" data-i18n="mod.2d">Как ты реагируешь на стресс, давление и близость.</div></div></div>
+      <div class="mod gloss rv d2"><div class="mod-n">03</div><div><div class="mod-t" data-i18n="mod.3t">Поведенческие паттерны</div><div class="mod-d" data-i18n="mod.3d">Какие сценарии повторяются в твоей жизни снова и снова.</div></div></div>
+      <div class="mod gloss rv d2"><div class="mod-n">04</div><div><div class="mod-t" data-i18n="mod.4t">Динамика отношений</div><div class="mod-d" data-i18n="mod.4d">Как ты строишь отношения и каких людей притягиваешь.</div></div></div>
+      <div class="mod gloss rv d3"><div class="mod-n">05</div><div><div class="mod-t" data-i18n="mod.5t">Карьера и деньги</div><div class="mod-d" data-i18n="mod.5d">В каких условиях ты раскрываешься и как устроены денежные сценарии.</div></div></div>
+      <div class="mod gloss rv d3"><div class="mod-n">06</div><div><div class="mod-t" data-i18n="mod.6t">Текущий жизненный цикл</div><div class="mod-d" data-i18n="mod.6d">Какие внутренние процессы происходят у тебя прямо сейчас.</div></div></div>
+      <div class="mod gloss rv d4"><div class="mod-n">07</div><div><div class="mod-t" data-i18n="mod.7t">Теневые паттерны</div><div class="mod-d" data-i18n="mod.7d">Внутренние конфликты — то, что мешает раскрыться полностью.</div></div></div>
+      <div class="mod gloss rv d4"><div class="mod-n">✦</div><div><div class="mod-t" data-i18n="mod.8t">Личная история о тебе</div><div class="mod-d" data-i18n="mod.8d">30 страниц единого нарратива — не список черт, а история.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW -->
+<section class="how center">
+  <div class="wrap">
+    <div class="rv"><span class="label" data-i18n="how.label">Как это работает</span></div>
+    <h2 class="h2 center rv d1" data-i18n="how.h2">Три шага — <span class="ser">и разбор у тебя на почте</span></h2>
+    <div class="steps">
+      <div class="step rv d1"><div class="step-ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M8 3v4M16 3v4M4 11h16"/></svg></div><div class="step-n" data-i18n="how.n1">Шаг 01</div><div class="step-t" data-i18n="how.1t">Оставляешь дату рождения</div><div class="step-d" data-i18n="how.1d">Минута на оформление. Нужны только дата рождения, имя и почта — без места и времени.</div></div>
+      <div class="step rv d2"><div class="step-ic"><svg viewBox="0 0 24 24"><path d="M9 19V6l12-3v13"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="16" r="3"/></svg></div><div class="step-n" data-i18n="how.n2">Шаг 02</div><div class="step-t" data-i18n="how.2t">Катя готовит разбор</div><div class="step-d" data-i18n="how.2d">Расчёт по авторским формулам и персональный нарратив. Лично, без шаблонов и автогенераторов.</div></div>
+      <div class="step rv d3"><div class="step-ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H4z"/><path d="M4 8l8 5 8-5"/></svg></div><div class="step-n" data-i18n="how.n3">Шаг 03</div><div class="step-t" data-i18n="how.3t">Получаешь за 24 часа</div><div class="step-d" data-i18n="how.3d">Ссылка на мобильную версию разбора приходит на почту. Читаешь с телефона, когда удобно.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR (condensed, credibility) -->
+<section class="author">
+  <div class="author-grid">
+    <div class="author-photo duo grain grain-soft">
+      <img src="img/kate-author.jpg" alt="Катя Прима — автор методологии">
+      <div class="ring"><svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="196"/></svg></div>
+      <div class="author-sig">Prima&nbsp;Katya</div>
+    </div>
+    <div class="author-body">
+      <span class="label og" data-i18n="author.label">Кто делает разбор</span>
+      <h2 class="author-name" data-i18n="author.name">Катя Прима</h2>
+      <div class="author-role" data-i18n="author.role">Автор методологии · 8 лет практики</div>
+      <p class="author-bio" data-i18n="author.bio">Каждый разбор делает Катя лично — не команда и не автогенератор. За 8 лет через её систему прошли тысячи людей. Методология построена так, чтобы ты увидела себя такой, какая ты есть — без эзотерических обещаний и предсказаний.</p>
+      <blockquote class="author-quote" data-i18n="author.quote">«Я создала это не чтобы предсказывать будущее — а чтобы человек наконец понял, как он устроен.»</blockquote>
+      <div class="author-stats">
+        <div class="author-stat"><div class="n">3 000+</div><div class="l" data-i18n="author.s1">личных разборов</div></div>
+        <div class="author-stat"><div class="n">8 лет</div><div class="l" data-i18n="author.s2">практики</div></div>
+        <div class="author-stat"><div class="n">4.9★</div><div class="l" data-i18n="author.s3">средняя оценка</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="band grain" style="padding:0">
+  <div class="duo"><img src="img/kate-temple.jpg" alt=""></div>
+  <svg class="ring" viewBox="0 0 800 800"><circle cx="400" cy="400" r="372"/></svg>
+  <div class="band-inner">
+    <div class="band-q rv" data-i18n="band.q">А если закрыть эту страницу <em>и жить как жила?</em></div>
+    <p class="band-sub rv d1" data-i18n="band.sub">Те же сценарии в отношениях. Та же усталость без причины. Ещё один год без опоры — и ты так и не узнаешь почему. Разбор стоит как ужин на двоих. Ясность — бесценна.</p>
+  </div>
+</section>
+
+<!-- VIDEO REVIEWS -->
+<section class="vrev" id="proof">
+  <div class="wrap">
+    <div class="vr-head">
+      <div>
+        <div class="rv"><span class="label" data-i18n="vr.label">Видео-отзывы</span></div>
+        <h2 class="h2 rv d1" data-i18n="vr.h2">3 000+ человек <span class="ser">уже узнали себя</span></h2>
+      </div>
+      <div class="rv d2" style="font-size:14px;color:var(--muted);max-width:30ch" data-i18n="vr.note">Реальные истории — что изменилось после разбора. Перетаскивай или листай стрелками.</div>
+    </div>
+    <div class="rv d2">
+      <div class="vr-track" id="vr-track">
+        <article class="vr-card"><div class="vr-thumb"><div class="duo grain grain-soft"><img src="img/kate-hero.jpg" alt="видео-отзыв"></div><div class="vr-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><span class="vr-dur">1:42</span></div><div class="vr-body"><div class="stars">★★★★★</div><div class="vr-hl" data-i18n="vr1h">«Прочитала мои мысли лучше, чем я сама»</div><div class="vr-tx" data-i18n="vr1t">Не верила до последнего. Открыла — и просто перечитывала.</div><div class="vr-auth"><span class="vr-av-wrap"><span class="vr-av"><span class="duo"><img src="img/kate-b.jpg" alt=""></span></span></span><div><div class="vr-nm">Марина К., 31</div><div class="vr-bd" data-i18n="vr1b">Прага · проверено</div></div></div></div></article>
+        <article class="vr-card"><div class="vr-thumb"><div class="duo grain grain-soft"><img src="img/kate-author.jpg" alt="видео-отзыв"></div><div class="vr-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><span class="vr-dur">2:18</span></div><div class="vr-body"><div class="stars">★★★★★</div><div class="vr-hl" data-i18n="vr2h">«Понял, почему у меня такие отношения»</div><div class="vr-tx" data-i18n="vr2t">Паттерн на 10 лет — увидел в разборе за 5 минут.</div><div class="vr-auth"><span class="vr-av-wrap"><span class="vr-av"><span class="duo"><img src="img/kate-c.jpg" alt=""></span></span></span><div><div class="vr-nm">Андрей Д., 38</div><div class="vr-bd" data-i18n="vr2b">Варшава · проверено</div></div></div></div></article>
+        <article class="vr-card"><div class="vr-thumb"><div class="duo grain grain-soft"><img src="img/kate-temple.jpg" alt="видео-отзыв"></div><div class="vr-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><span class="vr-dur">1:55</span></div><div class="vr-body"><div class="stars">★★★★★</div><div class="vr-hl" data-i18n="vr3h">«Купила мужу — он в шоке, насколько точно»</div><div class="vr-tx" data-i18n="vr3t">Скептик. После разбора попросил сделать детям.</div><div class="vr-auth"><span class="vr-av-wrap"><span class="vr-av"><span class="duo"><img src="img/kate-d.jpg" alt=""></span></span></span><div><div class="vr-nm">Олена С., 44</div><div class="vr-bd" data-i18n="vr3b">Берлин · проверено</div></div></div></div></article>
+        <article class="vr-card"><div class="vr-thumb"><div class="duo grain grain-soft"><img src="img/kate-full.jpg" alt="видео-отзыв"></div><div class="vr-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><span class="vr-dur">3:02</span></div><div class="vr-body"><div class="stars">★★★★★</div><div class="vr-hl" data-i18n="vr4h">«Про карьеру — слово в слово как я думал»</div><div class="vr-tx" data-i18n="vr4t">Раздел про деньги перечитал три раза.</div><div class="vr-auth"><span class="vr-av-wrap"><span class="vr-av"><span class="duo"><img src="img/kate-e.jpg" alt=""></span></span></span><div><div class="vr-nm">Василь Р., 29</div><div class="vr-bd" data-i18n="vr4b">Краков · проверено</div></div></div></div></article>
+        <article class="vr-card"><div class="vr-thumb"><div class="duo grain grain-soft"><img src="img/kate-b.jpg" alt="видео-отзыв"></div><div class="vr-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><span class="vr-dur">2:30</span></div><div class="vr-body"><div class="stars">★★★★★</div><div class="vr-hl" data-i18n="vr5h">«Поняла, откуда постоянное напряжение»</div><div class="vr-tx" data-i18n="vr5t">Блок про теневые паттерны — будто про меня.</div><div class="vr-auth"><span class="vr-av-wrap"><span class="vr-av"><span class="duo"><img src="img/kate-hero.jpg" alt=""></span></span></span><div><div class="vr-nm">Іра П., 35</div><div class="vr-bd" data-i18n="vr5b">Вена · проверено</div></div></div></div></article>
+        <article class="vr-card"><div class="vr-thumb"><div class="duo grain grain-soft"><img src="img/kate-c.jpg" alt="видео-отзыв"></div><div class="vr-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><span class="vr-dur">2:04</span></div><div class="vr-body"><div class="stars">★★★★★</div><div class="vr-hl" data-i18n="vr6h">«Перестала винить себя за свои реакции»</div><div class="vr-tx" data-i18n="vr6t">Оказалось — это не «сломанность», а моя система.</div><div class="vr-auth"><span class="vr-av-wrap"><span class="vr-av"><span class="duo"><img src="img/kate-d.jpg" alt=""></span></span></span><div><div class="vr-nm">София Л., 27</div><div class="vr-bd" data-i18n="vr6b">Лиссабон · проверено</div></div></div></div></article>
+        <article class="vr-card"><div class="vr-thumb"><div class="duo grain grain-soft"><img src="img/kate-d.jpg" alt="видео-отзыв"></div><div class="vr-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><span class="vr-dur">1:38</span></div><div class="vr-body"><div class="stars">★★★★★</div><div class="vr-hl" data-i18n="vr7h">«Читается как письмо от близкого человека»</div><div class="vr-tx" data-i18n="vr7t">Ни одной общей фразы — всё про меня конкретно.</div><div class="vr-auth"><span class="vr-av-wrap"><span class="vr-av"><span class="duo"><img src="img/kate-e.jpg" alt=""></span></span></span><div><div class="vr-nm">Дарья М., 33</div><div class="vr-bd" data-i18n="vr7b">Таллин · проверено</div></div></div></div></article>
+        <article class="vr-card"><div class="vr-thumb"><div class="duo grain grain-soft"><img src="img/kate-e.jpg" alt="видео-отзыв"></div><div class="vr-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div><span class="vr-dur">2:51</span></div><div class="vr-body"><div class="stars">★★★★★</div><div class="vr-hl" data-i18n="vr8h">«Лучшие $39, что я потратил на себя»</div><div class="vr-tx" data-i18n="vr8t">Думал — развод. А получил инструкцию к себе.</div><div class="vr-auth"><span class="vr-av-wrap"><span class="vr-av"><span class="duo"><img src="img/kate-full.jpg" alt=""></span></span></span><div><div class="vr-nm">Артём Б., 41</div><div class="vr-bd" data-i18n="vr8b">Рига · проверено</div></div></div></div></article>
+      </div>
+      <div class="vr-nav"><button class="vr-btn" onclick="vrScroll(-1)" aria-label="Назад">←</button><button class="vr-btn" onclick="vrScroll(1)" aria-label="Вперёд">→</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL WALL (photo + letter) -->
+<section class="wall grain center">
+  <div class="wrap og">
+    <div class="rv"><span class="label og" data-i18n="wall.label">Письма читателей</span></div>
+    <h2 class="h2 og center rv d1" data-i18n="wall.h2">Реальные люди. <span class="ser">Реальные слова.</span></h2>
+    <div class="wall-grid">
+      <div class="tcard feat gloss rv d1">
+        <div class="stars">★★★★★</div>
+        <div class="ltr" data-i18n="w1l">«Я прочитала разбор трижды за вечер. Каждый абзац — будто кто-то наконец сформулировал то, что я чувствовала годами, но не могла назвать словами. Это не гороскоп — это зеркало.»</div>
+        <div class="shot duo grain grain-soft"><img src="img/kate-c.jpg" alt="фото читателя"></div>
+        <div class="who"><span class="ava duo"><img src="img/kate-b.jpg" alt=""></span><div><div class="nm">Анастасия Г.</div><div class="lc" data-i18n="w1c">Прага · проверенный покупатель</div></div></div>
+      </div>
+      <div class="tcard gloss rv d2">
+        <div class="stars">★★★★★</div>
+        <div class="ltr" data-i18n="w2l">«Купила в подарок сестре, в итоге заказала всем подругам. Точность пугающая.»</div>
+        <div class="who"><span class="ava duo"><img src="img/kate-d.jpg" alt=""></span><div><div class="nm">Альбина М.</div><div class="lc" data-i18n="w2c">Берлин</div></div></div>
+      </div>
+      <div class="tcard gloss rv d2">
+        <div class="stars">★★★★★</div>
+        <div class="ltr" data-i18n="w3l">«Скептик до мозга костей. Раздел про деньги объяснил то, что не смогли два коуча.»</div>
+        <div class="who"><span class="ava duo"><img src="img/kate-e.jpg" alt=""></span><div><div class="nm">Дмитрий Р.</div><div class="lc" data-i18n="w3c">Варшава</div></div></div>
+      </div>
+      <div class="tcard gloss rv d3">
+        <div class="stars">★★★★★</div>
+        <div class="ltr" data-i18n="w4l">«Перечитываю раз в месяц. Каждый раз нахожу новое — как будто разбор растёт вместе со мной.»</div>
+        <div class="shot duo grain grain-soft"><img src="img/kate-hero.jpg" alt="фото читателя"></div>
+        <div class="who"><span class="ava duo"><img src="img/kate-full.jpg" alt=""></span><div><div class="nm">Елена К.</div><div class="lc" data-i18n="w4c">Вена · проверенный покупатель</div></div></div>
+      </div>
+      <div class="tcard gloss rv d3">
+        <div class="stars">★★★★★</div>
+        <div class="ltr" data-i18n="w5l">«$39 за то, что я поняла о себе больше, чем за год терапии. Не преувеличиваю.»</div>
+        <div class="who"><span class="ava duo"><img src="img/kate-temple.jpg" alt=""></span><div><div class="nm">Юлия С.</div><div class="lc" data-i18n="w5c">Лиссабон</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee">
+  <div class="wrap">
+    <div class="guar-card rv">
+      <div class="guar-seal"><svg viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 11-4.5-2.5-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div>
+        <div class="guar-h" data-i18n="guar.h">Гарантия возврата <span class="ser">14 дней</span> — без вопросов</div>
+        <p class="guar-p" data-i18n="guar.p">Если разбор не откликнётся — напиши в течение 14 дней, и мы вернём деньги полностью. Ты ничем не рискуешь: либо получаешь ясность о себе, либо возвращаешь оплату. Все платежи защищены SSL.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="offer center" id="offer">
+  <div class="wrap">
+    <div class="rv"><span class="label" data-i18n="offer.label">Оформить разбор</span></div>
+    <h2 class="h2 center rv d1" data-i18n="offer.h2">Твоя персональная <span class="ser">инструкция к себе</span></h2>
+    <div class="offer-grid">
+      <div class="rv d2">
+        <div class="offer-ih" style="margin-top:8px" data-i18n="offer.ih">Входит в разбор</div>
+        <ul class="offer-list">
+          <li data-i18n="offer.l1">Карта личности · как ты устроена изнутри</li>
+          <li data-i18n="offer.l2">Эмоциональные паттерны · твои реакции</li>
+          <li data-i18n="offer.l3">Динамика отношений · сценарии в паре</li>
+          <li data-i18n="offer.l4">Поведенческие механики · почему ты поступаешь так</li>
+          <li data-i18n="offer.l5">Карьера и деньги · твои денежные сценарии</li>
+          <li data-i18n="offer.l6">Анализ жизненного цикла · личный год</li>
+          <li data-i18n="offer.l7">Теневые паттерны · что мешает раскрыться</li>
+          <li data-i18n="offer.l8">Narrative-разбор · 30 страниц личной истории о тебе</li>
+        </ul>
+      </div>
+      <div class="price-card gloss grain rv d2">
+        <span class="label og" data-i18n="offer.priceLabel">Стоимость разбора</span>
+        <div class="price-row"><span class="price-v">$39</span><span class="price-old">$150</span><span class="price-save">−74%</span></div>
+        <div class="price-sub" data-i18n="offer.priceSub">Единоразово · готово за 24 часа</div>
+        <a href="#" class="btn btn-gold gloss buy" data-i18n="offer.cta">Получить мой разбор <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8 4l4 4-4 4"/></svg></span></a>
+        <div class="bonus">
+          <div class="bonus-h"><span data-i18n="offer.bonusH">+ 5 бонусов в подарок</span><span class="v">$127</span></div>
+          <div class="bonus-i"><span class="ck">✦</span><span data-i18n="offer.b1"> Чек-лист внедрения за 7 дней</span></div>
+          <div class="bonus-i"><span class="ck">✦</span><span data-i18n="offer.b2"> Трекер «90 дней новой жизни»</span></div>
+          <div class="bonus-i"><span class="ck">✦</span><span data-i18n="offer.b3"> Гид «Как не слиться на пути»</span></div>
+          <div class="bonus-i"><span class="ck">✦</span><span data-i18n="offer.b4"> Карточки аффирмаций под твои числа</span></div>
+          <div class="bonus-i"><span class="ck">✦</span><span data-i18n="offer.b5"> Мини-гид по совместимости</span></div>
+        </div>
+        <div class="price-pay">
+          <div class="pay-badge"><svg viewBox="0 0 48 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#E8D49B" letter-spacing="1">VISA</text></svg></div>
+          <div class="pay-badge"><svg viewBox="0 0 36 22"><circle cx="14" cy="11" r="8" fill="#C19A4B" opacity=".9"/><circle cx="23" cy="11" r="8" fill="#E8D49B" opacity=".6"/></svg></div>
+          <div class="pay-badge"><svg viewBox="0 0 54 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="10" font-weight="700" fill="#E8D49B">AMEX</text></svg></div>
+          <div class="pay-badge"><svg viewBox="0 0 56 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#E8D49B">PayPal</text></svg></div>
+        </div>
+        <div class="price-note" data-i18n="offer.priceNote">Гарантия возврата 14 дней · оплата защищена SSL<br>Разбор Катя делает лично · ссылка придёт на почту</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq center" id="faq">
+  <div class="wrap">
+    <div class="rv"><span class="label" data-i18n="faq.label">Вопросы</span></div>
+    <h2 class="h2 center rv d1" data-i18n="faq.h2">Часто <span class="ser">спрашивают</span></h2>
+    <div class="faq-list rv d2">
+      <details class="faq-item"><summary class="faq-q"><span data-i18n="faq.q1">Кто составляет разбор — это автоматика?</span><svg class="faq-chev" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5"/></svg></summary><div class="faq-a" data-i18n="faq.a1">Нет, никакого автогенератора. Разбор от начала до конца делает сама Катя: рассчитывает профиль по авторским формулам и лично пишет нарратив, опираясь на 8+ лет практики и тысячи разборов.</div></details>
+      <details class="faq-item"><summary class="faq-q"><span data-i18n="faq.q2">Это предсказание будущего?</span><svg class="faq-chev" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5"/></svg></summary><div class="faq-a" data-i18n="faq.a2">Нет. Система помогает понять личностные паттерны, внутренние механики и повторяющиеся сценарии. Не что случится — а как ты устроена и почему определённые вещи происходят снова и снова.</div></details>
+      <details class="faq-item"><summary class="faq-q"><span data-i18n="faq.q3">А если разбор мне не подойдёт?</span><svg class="faq-chev" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5"/></svg></summary><div class="faq-a" data-i18n="faq.a3">Действует гарантия возврата 14 дней без лишних вопросов. Если разбор не откликнётся — вернём оплату полностью.</div></details>
+      <details class="faq-item"><summary class="faq-q"><span data-i18n="faq.q4">Когда я получу разбор?</span><svg class="faq-chev" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5"/></svg></summary><div class="faq-a" data-i18n="faq.a4">В течение 24 часов после оплаты. Ссылка на мобильную версию приходит на почту. Это настоящий персональный текст, а не сгенерированный шаблон.</div></details>
+      <details class="faq-item"><summary class="faq-q"><span data-i18n="faq.q5">Безопасно ли платить?</span><svg class="faq-chev" viewBox="0 0 20 20"><path d="M5 7l5 5 5-5"/></svg></summary><div class="faq-a" data-i18n="faq.a5">Да. Оплата проходит через защищённый платёжный шлюз (SSL), принимаем Visa, Mastercard, American Express и PayPal. Данные карты мы не храним.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final grain">
+  <div class="duo"><img src="img/kate-c.jpg" alt=""></div>
+  <canvas class="dust" data-dust></canvas>
+  <svg class="ring" viewBox="0 0 800 800"><circle cx="400" cy="400" r="384"/></svg>
+  <div class="final-inner rv">
+    <span class="label og" style="justify-content:center" data-i18n="final.label">Последний шаг</span>
+    <h2 class="h2 og center" data-i18n="final.h2">Получи инструкцию к себе <span class="ser">сегодня</span></h2>
+    <div class="final-anchor" data-i18n="final.anchor">Потому что у тебя её пока нет.</div>
+    <p class="final-sub" data-i18n="final.sub">30 страниц о тебе · за 24 часа · с гарантией возврата 14 дней.</p>
+    <a href="#offer" class="btn btn-gold gloss buy" style="margin:0 auto" data-i18n="final.cta">Получить разбор за $39 <span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h9M8 4l4 4-4 4"/></svg></span></a>
+    <div class="final-pay">
+      <div class="pay-badge"><svg viewBox="0 0 48 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#E8D49B" letter-spacing="1">VISA</text></svg></div>
+      <div class="pay-badge"><svg viewBox="0 0 36 22"><circle cx="14" cy="11" r="8" fill="#C19A4B" opacity=".9"/><circle cx="23" cy="11" r="8" fill="#E8D49B" opacity=".6"/></svg></div>
+      <div class="pay-badge"><svg viewBox="0 0 54 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="10" font-weight="700" fill="#E8D49B">AMEX</text></svg></div>
+      <div class="pay-badge"><svg viewBox="0 0 56 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#E8D49B">PayPal</text></svg></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot">
+    <div>
+      <div class="foot-logo">PRIMA<span class="st">✦</span>KATYA</div>
+      <p class="foot-desc" data-i18n="foot.desc">Персональный разбор по дате рождения. Авторская методология — без шаблонов и автогенераторов.</p>
+      <div class="foot-pay">
+        <div class="pay-badge"><svg viewBox="0 0 48 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#E8D49B" letter-spacing="1">VISA</text></svg></div>
+        <div class="pay-badge"><svg viewBox="0 0 36 22"><circle cx="14" cy="11" r="8" fill="#C19A4B" opacity=".9"/><circle cx="23" cy="11" r="8" fill="#E8D49B" opacity=".6"/></svg></div>
+        <div class="pay-badge"><svg viewBox="0 0 54 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="10" font-weight="700" fill="#E8D49B">AMEX</text></svg></div>
+        <div class="pay-badge"><svg viewBox="0 0 56 16"><text x="0" y="12" font-family="Manrope,sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#E8D49B">PayPal</text></svg></div>
+      </div>
+    </div>
+    <div><div class="foot-h" data-i18n="foot.h1">Продукт</div><a href="#looks" data-i18n="foot.p1">Как выглядит</a><a href="#offer" data-i18n="foot.p2">Что входит</a><a href="#offer" data-i18n="foot.p3">Цена и бонусы</a></div>
+    <div><div class="foot-h" data-i18n="foot.h2">Доверие</div><a href="#proof" data-i18n="foot.t1">Отзывы</a><a href="#guarantee" data-i18n="foot.t2">Гарантия возврата</a><a href="#faq" data-i18n="foot.t3">Вопросы</a></div>
+    <div><div class="foot-h" data-i18n="foot.h3">Инфо</div><a href="#" data-i18n="foot.i1">Конфиденциальность</a><a href="#" data-i18n="foot.i2">Условия</a><a href="#" data-i18n="foot.i3">Возврат средств</a><a href="mailto:support@primakatya.com" data-i18n="foot.i4">Поддержка</a></div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">© <span id="year">2026</span> Prima Katya Method. <span data-i18n="foot.rights">Все права защищены.</span></div>
+    <div class="foot-note">Прототип · фронтенд · контент, отзывы и ссылки — плейсхолдеры</div>
+  </div>
+</footer>
+
+<!-- STICKY -->
+<div class="sticky" id="sticky">
+  <div class="sticky-tx" data-i18n="sticky.tx"><span class="hidem">Получи <em>инструкцию к себе</em> — </span>30 страниц · <b>$39</b> <span class="hidem">· гарантия 14 дней</span></div>
+  <a href="#offer" class="btn btn-gold gloss" style="padding:12px 24px" data-i18n="sticky.cta">Получить разбор</a>
+  <button class="sticky-x" onclick="document.getElementById('sticky').classList.remove('show');window.sx=true" aria-label="Закрыть">✕</button>
+</div>
+
+<!-- i18n: EN primary + RU; auto-detect + manual switch. RU source is captured
+     from the inline markup; only the EN dictionary is authored here. The report
+     language follows the chosen site language (?lang= is appended to checkout). -->
+<script>
+(function(){
+  // Set to your Lemon Squeezy checkout URL to wire report language end-to-end.
+  // Leave empty for the prototype (buy buttons scroll to the offer).
+  const CHECKOUT_URL = "";
+  const EN = {
+    "meta.title":"Personal Blueprint — a personal reading by your date of birth · PRIMA KATYA",
+    "meta.desc":"A 30-page personal reading by your date of birth. The PRIMA KATYA author's methodology. Ready in 24 hours. Money-back guarantee.",
+    "top.count":"3,000+ readings","top.fast":"✦ Ready in 24 hours","top.guarantee":"14-day money-back guarantee","top.ssl":"SSL-secured payment",
+    "nav.looks":"How it looks","nav.reviews":"Reviews","nav.price":"Price","nav.faq":"FAQ","nav.cta":"Get my reading",
+    "hero.eyebrow":"Personal Blueprint · personal reading",
+    "hero.h1":"Find out how you’re <span class=\"ser\">wired inside</span> — in 24 hours",
+    "hero.hook":"A 30-page personal reading by your date of birth. Why you keep repeating the same patterns in love, money and work — and what to do about it. <b>Not a horoscope. An instruction manual to yourself.</b>",
+    "hero.rate":"<b>4.9</b>/5 · over <b>3,000</b> readings",
+    "hero.cta":"Get my reading",
+    "hero.priceHint":"only <b>$39</b> · <s style=\"opacity:.5\">$150</s>",
+    "hero.guarantee":"14-day money-back guarantee · delivered to your inbox",
+    "trust.secure":"Secure payment","trust.guar":"14-day guarantee","trust.delivery":"Delivered in 24h",
+    "problem.label":"Sound familiar?",
+    "problem.mono":"On the outside — <strong>everything’s under control.</strong> Inside, sometimes — “I’m living a life that isn’t quite mine.”",
+    "problem.anchor":"It isn’t about circumstances. It’s about <span class=\"ser\">how you’re wired.</span>",
+    "reveal.label":"What the reading gives you",
+    "reveal.h2":"Four answers <span class=\"ser\">that change everything</span>",
+    "reveal.lead":"The reading answers questions you’ve had no answer to for years — specifically about you, from your date of birth.",
+    "reveal.c1t":"How you’re wired","reveal.c1d":"Your nature and the way you make decisions — the system that drives everything else.",
+    "reveal.c2t":"Why patterns repeat","reveal.c2d":"Behavioral and shadow patterns — why the same thing keeps happening again and again.",
+    "reveal.c3t":"Where you are in your cycle","reveal.c3d":"Your personal-year analysis — what’s happening inside right now and how to use it.",
+    "reveal.c4t":"What holds you back","reveal.c4d":"Inner conflicts and blocks — what quietly works against you.",
+    "looks.label":"What your reading looks like",
+    "looks.h2":"30 pages, written <span class=\"ser\">personally for you</span>",
+    "looks.lead":"Mobile-first format — you open it on your phone. Not dry interpretations, but a living narrative with personality maps, insights and a life-cycle timeline.",
+    "looks.note":"Real pages from an example reading (date 26.05.1988) — not a mockup.",
+    "looks.t1":"Cover","looks.c1":"Cover","looks.c1s":"matrix · 7 zones",
+    "looks.t2":"Personality zone","looks.c2":"Living reading","looks.c2s":"in Katya’s voice",
+    "looks.t3":"Closing","looks.c3":"Closing","looks.c3s":"a personal note",
+    "looks.cta":"Get your reading",
+    "mod.label":"What’s inside",
+    "mod.h2":"Seven zones <span class=\"ser\">of personal analysis</span>",
+    "mod.1t":"Who you are by nature","mod.1d":"How your inner system is built and what drives your decisions.",
+    "mod.2t":"Emotional reactions","mod.2d":"How you respond to stress, pressure and closeness.",
+    "mod.3t":"Behavioral patterns","mod.3d":"Which scenarios repeat in your life again and again.",
+    "mod.4t":"Relationship dynamics","mod.4d":"How you build relationships and who you attract.",
+    "mod.5t":"Career & money","mod.5d":"The conditions you thrive in and how your money scenarios work.",
+    "mod.6t":"Your current life cycle","mod.6d":"What inner processes are unfolding for you right now.",
+    "mod.7t":"Shadow patterns","mod.7d":"Inner conflicts — what keeps you from fully opening up.",
+    "mod.8t":"A personal story about you","mod.8d":"30 pages of one narrative — not a list of traits, a story.",
+    "how.label":"How it works",
+    "how.h2":"Three steps — <span class=\"ser\">and the reading is in your inbox</span>",
+    "how.n1":"Step 01","how.1t":"You enter your date of birth","how.1d":"A minute to order. We only need your date of birth, name and email — no place or time.",
+    "how.n2":"Step 02","how.2t":"Katya prepares your reading","how.2d":"Calculation by her own formulas and a personal narrative. By hand — no templates or auto-generators.",
+    "how.n3":"Step 03","how.3t":"You get it within 24 hours","how.3d":"A link to the mobile version arrives by email. Read it on your phone whenever suits you.",
+    "author.label":"Who writes the reading","author.name":"Katya Prima","author.role":"Author of the methodology · 8 years of practice",
+    "author.bio":"Every reading is written by Katya personally — not a team, not an auto-generator. Over 8 years, thousands of people have gone through her system. The methodology is built so you see yourself as you are — without esoteric promises or predictions.",
+    "author.quote":"“I created this not to predict the future — but so a person finally understands how they’re wired.”",
+    "author.s1":"personal readings","author.s2":"of practice","author.s3":"average rating",
+    "band.q":"And if you close this page <em>and live as before?</em>",
+    "band.sub":"The same patterns in relationships. The same fatigue with no reason. Another year without footing — and you still won’t know why. The reading costs as much as dinner for two. Clarity is priceless.",
+    "vr.label":"Video reviews","vr.h2":"3,000+ people <span class=\"ser\">have already recognized themselves</span>",
+    "vr.note":"Real stories — what changed after the reading. Drag or use the arrows.",
+    "vr1h":"“It read my mind better than I could”","vr1t":"I didn’t believe it till the end. I opened it — and just kept rereading.","vr1b":"Prague · verified",
+    "vr2h":"“Now I understand why my relationships are like this”","vr2t":"A 10-year pattern — I saw it in the reading in 5 minutes.","vr2b":"Warsaw · verified",
+    "vr3h":"“Bought it for my husband — he’s stunned how accurate it is”","vr3t":"A skeptic. After the reading he asked me to do it for the kids.","vr3b":"Berlin · verified",
+    "vr4h":"“The career part — word for word what I thought”","vr4t":"I reread the money section three times.","vr4b":"Krakow · verified",
+    "vr5h":"“I understood where the constant tension comes from”","vr5t":"The shadow-patterns part — as if written about me.","vr5b":"Vienna · verified",
+    "vr6h":"“I stopped blaming myself for my reactions”","vr6t":"Turns out it’s not “brokenness” — it’s my system.","vr6b":"Lisbon · verified",
+    "vr7h":"“It reads like a letter from someone close”","vr7t":"Not one generic phrase — all specifically about me.","vr7b":"Tallinn · verified",
+    "vr8h":"“The best $39 I’ve spent on myself”","vr8t":"I thought it was a scam. I got an instruction manual to myself.","vr8b":"Riga · verified",
+    "wall.label":"Readers’ letters","wall.h2":"Real people. <span class=\"ser\">Real words.</span>",
+    "w1l":"“I read it three times in one evening. Every paragraph — as if someone finally put into words what I’d felt for years but couldn’t name. It’s not a horoscope — it’s a mirror.”","w1c":"Prague · verified buyer",
+    "w2l":"“I bought it as a gift for my sister and ended up ordering it for all my friends. The accuracy is scary.”","w2c":"Berlin",
+    "w3l":"“A skeptic to the bone. The money section explained what two coaches couldn’t.”","w3c":"Warsaw",
+    "w4l":"“I reread it once a month. Each time I find something new — as if the reading grows with me.”","w4c":"Vienna · verified buyer",
+    "w5l":"“$39 for understanding more about myself than a year of therapy. I’m not exaggerating.”","w5c":"Lisbon",
+    "guar.h":"A <span class=\"ser\">14-day</span> money-back guarantee — no questions",
+    "guar.p":"If the reading doesn’t resonate — write within 14 days and we’ll refund you in full. You risk nothing: either you gain clarity about yourself, or you get your money back. All payments are SSL-secured.",
+    "offer.label":"Order your reading","offer.h2":"Your personal <span class=\"ser\">instruction manual to yourself</span>","offer.ih":"Included in the reading",
+    "offer.l1":"Personality map · how you’re wired inside","offer.l2":"Emotional patterns · your reactions","offer.l3":"Relationship dynamics · scenarios in a couple","offer.l4":"Behavioral mechanics · why you act the way you do","offer.l5":"Career & money · your money scenarios","offer.l6":"Life-cycle analysis · your personal year","offer.l7":"Shadow patterns · what holds you back","offer.l8":"Narrative reading · 30 pages of your personal story",
+    "offer.priceLabel":"Price of the reading","offer.priceSub":"One-time · ready in 24 hours","offer.cta":"Get my reading","offer.bonusH":"+ 5 free bonuses",
+    "offer.b1":" 7-day implementation checklist","offer.b2":" “90 days of a new life” tracker","offer.b3":" “How not to give up” guide","offer.b4":" Affirmation cards for your numbers","offer.b5":" Mini guide to compatibility",
+    "offer.priceNote":"14-day money-back guarantee · SSL-secured payment<br>Written by Katya personally · link arrives by email",
+    "faq.label":"FAQ","faq.h2":"Frequently <span class=\"ser\">asked</span>",
+    "faq.q1":"Who writes the reading — is it automated?","faq.a1":"No, no auto-generator. From start to finish the reading is done by Katya herself: she calculates your profile by her own formulas and personally writes the narrative, drawing on 8+ years of practice and thousands of readings.",
+    "faq.q2":"Is this fortune-telling?","faq.a2":"No. The system helps you understand personality patterns, inner mechanics and recurring scenarios. Not what will happen — but how you’re wired and why certain things keep happening.",
+    "faq.q3":"What if the reading isn’t for me?","faq.a3":"There’s a 14-day money-back guarantee, no hard questions. If it doesn’t resonate — we refund you in full.",
+    "faq.q4":"When will I get my reading?","faq.a4":"Within 24 hours of payment. A link to the mobile version arrives by email. It’s a genuine personal text, not a generated template.",
+    "faq.q5":"Is it safe to pay?","faq.a5":"Yes. Payment goes through a secure gateway (SSL); we accept Visa, Mastercard, American Express and PayPal. We don’t store your card details.",
+    "final.label":"Last step","final.h2":"Get your instruction manual to yourself <span class=\"ser\">today</span>","final.anchor":"Because you don’t have one yet.",
+    "final.sub":"30 pages about you · in 24 hours · with a 14-day money-back guarantee.","final.cta":"Get the reading for $39",
+    "foot.desc":"A personal reading by your date of birth. An author’s methodology — no templates, no auto-generators.",
+    "foot.h1":"Product","foot.p1":"How it looks","foot.p2":"What’s included","foot.p3":"Price & bonuses",
+    "foot.h2":"Trust","foot.t1":"Reviews","foot.t2":"Money-back guarantee","foot.t3":"FAQ",
+    "foot.h3":"Info","foot.i1":"Privacy","foot.i2":"Terms","foot.i3":"Refunds","foot.i4":"Support","foot.rights":"All rights reserved.",
+    "sticky.tx":"<span class=\"hidem\">Get your <em>instruction manual</em> — </span>30 pages · <b>$39</b> <span class=\"hidem\">· 14-day guarantee</span>",
+    "sticky.cta":"Get the reading",
+    "img.cover":"img/report/en_page1.png?v=6","img.p2":"img/report/en_page2.png?v=6","img.p3":"img/report/en_page3.png?v=6","img.p16":"img/report/en_page16.png?v=6","img.ex2":"img/report/en_ex2_cover.png?v=6"
+  };
+  const els = [].slice.call(document.querySelectorAll('[data-i18n]'));
+  const RU = {};
+  els.forEach(function(e){ var a=e.getAttribute('data-i18n-attr'); RU[e.getAttribute('data-i18n')] = a ? e.getAttribute(a) : e.innerHTML; });
+  // keep RU for the (non-visible) meta that ships in EN by default
+  RU["meta.title"]="Personal Blueprint — персональный разбор по дате рождения · PRIMA KATYA";
+  RU["meta.desc"]="30-страничный персональный разбор по дате рождения. Авторская методология PRIMA KATYA. Готово за 24 часа. Гарантия возврата.";
+  function setVal(e,val){
+    if(val==null) return;
+    var attr=e.getAttribute('data-i18n-attr');
+    if(attr){ e.setAttribute(attr,val); return; }
+    if(/[<&]/.test(val)){ e.innerHTML=val; return; }
+    var tn=null,i; for(i=0;i<e.childNodes.length;i++){ var n=e.childNodes[i]; if(n.nodeType===3 && n.textContent.trim()){ tn=n; break; } }
+    if(tn && e.children.length){ tn.textContent = val + ' '; } else { e.textContent = val; }
+  }
+  function apply(lang){
+    document.documentElement.lang = lang;
+    var dict = lang==='ru'?RU:EN;
+    els.forEach(function(e){ setVal(e, dict[e.getAttribute('data-i18n')]); });
+    [].forEach.call(document.querySelectorAll('.lang-switch button'), function(b){ b.classList.toggle('on', b.getAttribute('data-lang')===lang); });
+    if(CHECKOUT_URL){ [].forEach.call(document.querySelectorAll('a.buy'), function(a){ a.href = CHECKOUT_URL + (CHECKOUT_URL.indexOf('?')>-1?'&':'?') + 'lang=' + lang; }); }
+    try{ localStorage.setItem('pk_lang', lang); }catch(_){}
+  }
+  var urlLang = new URLSearchParams(location.search).get('lang');
+  var saved=null; try{ saved=localStorage.getItem('pk_lang'); }catch(_){}
+  var auto = (navigator.language||'en').toLowerCase().indexOf('ru')===0 ? 'ru' : 'en';
+  var lang = (urlLang==='ru'||urlLang==='en') ? urlLang : (saved==='ru'||saved==='en' ? saved : auto);
+  apply(lang);
+  [].forEach.call(document.querySelectorAll('.lang-switch button'), function(b){ b.addEventListener('click', function(){ apply(b.getAttribute('data-lang')); }); });
+})();
+</script>
+
+<script>
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const nav=document.getElementById('nav');
+addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>60),{passive:true});
+
+/* split hero headline into words */
+(function(){const h=document.querySelector('[data-split]');if(!h)return;
+  const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(t.trim()){const s=document.createElement('span');s.className='word';s.textContent=t;f.appendChild(s)}else f.appendChild(document.createTextNode(t))});c.replaceWith(f)}else if(c.nodeType===1){if(c.classList.contains('ser')){c.classList.add('word')}else walk(c)}})};
+  walk(h);
+  const ws=h.querySelectorAll('.word');ws.forEach((w,i)=>{w.style.transitionDelay=(i*.07+.1)+'s'});
+  requestAnimationFrame(()=>ws.forEach(w=>w.classList.add('in')));
+})();
+
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -7% 0px'});
+document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+
+/* gold dust */
+function dust(cv){const ctx=cv.getContext('2d');let ps=[],raf,w,h,run=false;
+  function size(){const r=cv.getBoundingClientRect();const dpr=Math.min(devicePixelRatio,2);w=cv.width=Math.max(1,r.width*dpr);h=cv.height=Math.max(1,r.height*dpr);
+    const n=Math.floor(r.width*r.height/15000);ps=[];for(let i=0;i<n;i++)ps.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.16*dpr,vy:(Math.random()-.5)*.16*dpr,s:(Math.random()*1.4+.4)*dpr,o:Math.random()*.5+.12})}
+  function tick(){ctx.clearRect(0,0,w,h);for(const p of ps){p.x+=p.vx;p.y+=p.vy;if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,6.283);ctx.fillStyle='rgba(232,212,155,'+p.o+')';ctx.fill()}raf=requestAnimationFrame(tick)}
+  size();addEventListener('resize',size);
+  const o=new IntersectionObserver(e=>{if(e[0].isIntersecting&&!run){run=true;tick()}else if(!e[0].isIntersecting&&run){run=false;cancelAnimationFrame(raf)}});o.observe(cv);}
+if(!rm)document.querySelectorAll('canvas[data-dust]').forEach(dust);
+
+/* pinned product reveal */
+const pin=document.getElementById('reveal-pin'),cards=document.getElementById('pr-cards');
+function pinTick(){if(innerWidth<860){cards.style.maskImage=cards.style.webkitMaskImage='none';requestAnimationFrame(pinTick);return}
+  const r=pin.getBoundingClientRect();const total=pin.offsetHeight-innerHeight;let p=Math.max(0,Math.min(1,(-r.top)/total));const pct=p*150;
+  cards.style.webkitMaskImage=cards.style.maskImage=`linear-gradient(to right, black ${pct}%, transparent ${pct+16}%)`;requestAnimationFrame(pinTick)}
+if(!rm)requestAnimationFrame(pinTick);
+
+/* reviews carousel */
+const vt=document.getElementById('vr-track');let dr=0,sx=0,sl=0;
+vt.addEventListener('mousedown',e=>{dr=1;sx=e.pageX;sl=vt.scrollLeft;vt.style.cursor='grabbing'});
+addEventListener('mouseup',()=>{dr=0;vt.style.cursor='grab'});
+vt.addEventListener('mousemove',e=>{if(!dr)return;e.preventDefault();vt.scrollLeft=sl-(e.pageX-sx)*1.4});
+function vrScroll(d){vt.scrollBy({left:d*320,behavior:'smooth'})}
+
+/* sticky */
+window.sx=false;
+addEventListener('scroll',()=>{if(window.sx)return;const p=scrollY/(document.body.scrollHeight-innerHeight);document.getElementById('sticky').classList.toggle('show',p>.32&&p<.92)},{passive:true});
+
+document.getElementById('year').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>

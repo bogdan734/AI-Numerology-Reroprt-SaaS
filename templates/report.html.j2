@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t.title }} — {{ reader }}</title>
+<style>{{ css | safe }}</style>
+</head>
+<body>
+
+{# ---------- Cover ---------- #}
+<section class="page cover">
+  <div class="cover-top">
+    <div class="brand">PRIMA <span class="st">✦</span> KATYA</div>
+    <svg class="crest" viewBox="0 0 100 100" fill="none">
+      <circle cx="50" cy="50" r="46" stroke="#E7D3A6" stroke-width="1"/>
+      <circle cx="50" cy="50" r="33" stroke="#E7D3A6" stroke-width=".5" opacity=".55"/>
+      <path d="M50 6 L56 44 L94 50 L56 56 L50 94 L44 56 L6 50 L44 44 Z"
+            fill="#E7D3A6" opacity=".9"/>
+      <circle cx="50" cy="50" r="3" fill="#01281A"/>
+    </svg>
+  </div>
+  <div>
+    <div class="sub">{{ t.cover_sub }}</div>
+    <h1>{{ t.title }}</h1>
+    <div class="reader">{{ reader }}</div>
+  </div>
+  <div class="matrix">
+    {% for s in sections %}
+    <div class="row"><span>{{ s.eyebrow }}</span><span class="n">{{ s.arcana }}</span></div>
+    {% endfor %}
+  </div>
+</section>
+
+{# ---------- One page per zone ---------- #}
+{% for s in sections %}
+<section class="page">
+  <div class="arcana-badge">{{ s.arcana }}</div>
+  <p class="eyebrow">{{ s.eyebrow }}</p>
+  <h2 class="headline">{{ s.headline }}</h2>
+  <p class="lede">{{ s.lede }}</p>
+  <div class="body">
+    {% for p in s.body %}<p>{{ p }}</p>{% endfor %}
+  </div>
+  <p class="pull-quote">{{ s.pull_quote }}</p>
+  <div class="practice">
+    <span class="label">{{ t.practice }}</span>
+    {{ s.practice }}
+  </div>
+  <div class="folio">{{ t.title }} · {{ loop.index }} / {{ sections|length }}</div>
+</section>
+{% endfor %}
+
+{# ---------- Closing ---------- #}
+<section class="page closing">
+  <div class="mark">✦</div>
+  <p>{{ t.closing }}</p>
+  <div class="sig">{{ t.signature }}</div>
+</section>
+
+</body>
+</html>
