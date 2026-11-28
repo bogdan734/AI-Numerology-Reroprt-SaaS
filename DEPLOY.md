@@ -115,7 +115,7 @@ uvicorn app:app --host 0.0.0.0 --port 8000
 Then:
 - Expose `/webhooks/payment` to Lemon Squeezy / Paddle (verify signature on the way in).
 - Set `MAIL_FROM`, `SMTP_HOST/PORT/USER/PASSWORD` in `.env` (no SMTP = dry-run, drops `.txt` files in `out/`).
-- `arcana/pipeline.py run_order()` is the end-to-end function. It still emits the **old 7-zone PDF**; needs `generate.py` upgraded to v3 page-split markdown before it can feed `render_full_report.py`. Tracked in HANDOFF.md.
+- `arcana/pipeline.py run_order()` is the end-to-end function. It still emits the **old 7-zone PDF**; needs `generate.py` upgraded to v3 page-split markdown before it can feed `render_full_report.py`.
 
 For MVP launch, skip §6. Sell, generate manually with §4, switch to autopilot later.
 

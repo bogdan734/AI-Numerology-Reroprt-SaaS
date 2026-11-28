@@ -127,7 +127,6 @@ python3 -m http.server 8123 --directory landing
 ```
 
 Full hosting + integration guide: **[`DEPLOY.md`](DEPLOY.md)**.
-Project state + decisions + what's next: **[`HANDOFF.md`](HANDOFF.md)**.
 
 ---
 
@@ -156,7 +155,7 @@ templates/              legacy 7-zone Jinja templates (used by old pipeline)
 kb/interpretations.json 208-block grid
 tests/                  34 tests
 docs/showcase/          portfolio screens + walkthrough video
-DEPLOY.md  HANDOFF.md   ops + state docs
+DEPLOY.md               hosting and operations guide
 ```
 
 ---

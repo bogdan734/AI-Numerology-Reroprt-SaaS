@@ -1,7 +1,6 @@
 """Anti-slop linter for generated report sections.
 
-Operationalizes the stop-slop skill (~/.claude/skills/stop-slop): scans the
-LLM output for the predictable-AI patterns the master prompt tries to prevent,
+Scans the LLM output for the predictable-AI patterns the master prompt tries to prevent,
 so slop is caught before a report ships. Bilingual (EN + RU) because we draft
 in Russian and deliver in English.
 

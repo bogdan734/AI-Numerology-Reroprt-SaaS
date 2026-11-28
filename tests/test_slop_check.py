@@ -1,4 +1,4 @@
-"""Tests for the anti-slop linter (stop-slop skill, operationalized)."""
+"""Tests for the anti-slop linter."""
 
 from arcana.slop_check import scan_section, scan_text
 
